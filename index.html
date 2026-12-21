@@ -66,7 +66,7 @@ nav a.on{background:var(--bg);color:var(--ink);opacity:1}
       <div class="sync" id="sync">Saved on this device</div>
     </div>
     <nav id="nav">
-      <a href="#today">Today</a><a href="#plan">Plan</a><a href="#edito">Édito</a><a href="#cards">Cards</a><a href="#tef">TEF</a><a href="#log">Log</a>
+      <a href="#today">Today</a><a href="#edito">Édito</a><a href="#vocab">Vocab</a><a href="#cards">Cards</a><a href="#tef">TEF</a><a href="#log">Log</a>
     </nav>
   </div>
 </header>
@@ -85,6 +85,7 @@ nav a.on{background:var(--bg);color:var(--ink);opacity:1}
 .stat{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px}
 .stat b{display:block;font-size:28px;font-family:Fraunces,Georgia,serif}
 .stat span{font-size:14px;opacity:.85}
+@media(max-width:600px){.hero{padding:16px 0 22px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.stat{padding:10px 12px}.stat b{font-size:20px}.stat span{font-size:12px;line-height:1.3;display:block}.big{font-size:48px}}
 .todo label{display:flex;gap:12px;align-items:center;font-size:16px;color:var(--ink);padding:10px 0;border-bottom:1px solid var(--line);margin:0;cursor:pointer}
 .todo input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--blue)}
 .todo .min{margin-left:auto;color:var(--mut);font-size:14px;flex:none}
@@ -102,6 +103,7 @@ nav a.on{background:var(--bg);color:var(--ink);opacity:1}
     <div class="stats" id="stats"></div>
   </div></div>
   <div class="wrap">
+    <div id="curUnit"></div>
     <div id="pace"></div>
     <div class="grid2">
       <div>
@@ -148,17 +150,52 @@ nav a.on{background:var(--bg);color:var(--ink);opacity:1}
 .rt{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:8px;font-size:15px}
 .rt i{display:block;height:8px;background:var(--blue2);border-radius:4px;margin-top:4px;opacity:.7}
 </style>
-<section class="view" id="v-plan"><div class="wrap">
-  <h2>From zero to NCLC 9 in 52 weeks</h2>
-  <div class="alert" id="reality"></div>
-  <div class="tl" id="timeline"></div>
-  <div id="phases"></div>
-</div></section>
+<!-- 12-month plan view removed -->
 
 <style>
 .lvls{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 20px}
 .lvls button.on{background:var(--blue);color:#fff}
 details.unit{border-bottom:1px solid var(--line)}
+.utabs{display:flex;gap:4px;overflow-x:auto;margin:4px 0 14px;border-bottom:2px solid var(--line)}
+.utabs button{flex:none;background:none;border-radius:10px 10px 0 0;padding:10px 14px;color:var(--mut)}
+.utabs button.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--red)}
+.can{margin:4px 0 0;padding-left:20px}.can li{margin:4px 0}
+.uprog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0 6px}.uprog i{display:block;height:100%;background:var(--ok)}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.step input,.tickl input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--blue)}
+.step b{display:block}
+.tickl{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;margin:0;cursor:pointer}
+.phr{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.dl{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}
+.dl .who{font-weight:700;color:var(--blue2);font-size:14px;padding-top:2px}
+.dl .tr{display:none;color:var(--mut);font-size:14px}.showtr .dl .tr{display:block}
+@media(max-width:600px){.dl{grid-template-columns:minmax(0,1fr) auto}.dl .who{grid-column:1/-1;padding:0}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.pcard{background:var(--card);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.pcard b{font-size:17px}.pcard button{margin-top:auto}
+.cur{background:var(--card);border-left:5px solid var(--red);border-radius:14px;padding:16px 18px;margin-bottom:20px}
+.curt{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:700;margin:2px 0 4px;line-height:1.15}
+.exov{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.exov[hidden]{display:none}
+.exin{max-width:680px;margin:0 auto;padding:16px 20px 40px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
+.exbar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0 22px}.exbar i{display:block;height:100%;width:0;background:var(--blue2);transition:width .2s}
+.exq{font-size:22px;font-weight:600;margin-bottom:16px;line-height:1.35}
+.exopts{display:grid;gap:10px}
+.exopts button{text-align:start;background:var(--card);border:2px solid var(--line);font-weight:500;font-size:18px}
+.exopts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.exopts button.wrong{border-color:var(--red2);background:color-mix(in srgb,var(--red2) 12%,var(--bg))}
+.exopts button:disabled{opacity:1;cursor:default}
+.acc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.acc button{min-width:44px;padding:8px 10px;font-size:18px;font-weight:500}
+.fbk{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:17px}
+.fbk.ok{background:color-mix(in srgb,var(--ok) 15%,var(--bg))}.fbk.no{background:color-mix(in srgb,var(--red2) 12%,var(--bg))}
+.bank,.built{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:10px;border-radius:12px;align-items:center}
+.built{background:var(--card);border:2px dashed var(--line)}
+.bank button,.built button{font-size:18px;font-weight:500;padding:8px 12px;background:var(--bg);border:1.5px solid var(--line)}
+.built button{background:var(--blue);color:#fff;border-color:var(--blue)}
+.bigplay{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+table.gt td,table.gt th{font-size:15px;white-space:nowrap}
+
 .pr{font-size:14px;color:var(--mut);font-style:italic;font-weight:400}
 .legend{background:var(--card);border-radius:12px;padding:12px 16px;margin:10px 0 16px}.legend summary{cursor:pointer;font-weight:600}
 details.unit>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 4px}
@@ -166,6 +203,7 @@ details.unit>summary::-webkit-details-marker{display:none}
 .un{font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--blue2);text-align:center}
 .ut{font-weight:700;font-size:17px}.ue{font-size:14px;color:var(--mut)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){details.unit>summary{grid-template-columns:40px minmax(0,1fr)}details.unit>summary .chips{grid-column:2;justify-content:flex-start}}
 .chip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--line);color:var(--mut)}
 .chip.ok{background:var(--ok);color:#fff}
 .ubody{padding:4px 4px 24px 60px}
@@ -192,7 +230,7 @@ td.fa{font-size:16px}
 </style>
 <section class="view" id="v-edito"><div class="wrap">
   <h2>Édito, unit by unit</h2>
-  <p class="mut">Tick the Livre and the Cahier for each unit as you finish them in class or at home. The grammar notes, word lists and quizzes here are original practice written to go with each unit's topic. They don't replace the book. If your edition's unit titles are different, rename them. Your ticks stay with the unit number.</p>
+  <p class="mut">The units follow <b>Édito A1, 2nd edition (2022)</b>, units 0 to 10. Open a unit and follow its 6 steps: tick the Livre and the Cahier as you finish them in class or at home. The grammar notes, word lists and exercises here are original practice matched to each unit’s topics and grammar. They go with your book, they don’t replace it.</p>
   <details class="legend"><summary>How to read the “sounds like” spelling</summary><div class="gram" style="margin-top:8px"><div><ul style="margin:0;padding-left:18px">
 <li><b>ahn, ohn, an, uhn</b>: nasal vowels. Say the vowel through your nose and don't pronounce the n: <i>blanc</i> = blahn, <i>bon</i> = bohn, <i>vin</i> = van</li>
 <li><b>ew</b>: say “ee” with your lips rounded as if to whistle (<i>rue</i> = rew)</li>
@@ -222,6 +260,13 @@ td.fa{font-size:16px}
 .deckstats div{background:var(--card);border-radius:12px;padding:10px 12px}
 .deckstats b{font-size:24px;display:block;font-family:Fraunces,Georgia,serif}
 </style>
+<section class="view" id="v-vocab"><div class="wrap">
+  <h2>Vocabulaire progressif</h2>
+  <p class="mut">The 28 chapters follow the themes of your Vocabulaire progressif du français (débutant) book. Each has 20 starter words with audio, a “sounds like” spelling, English and Persian. Work through the chapter in your book, add its new words under “Words from your book”, then do the quizzes. The words you add also go into your flashcards.</p>
+  <p class="small" id="vocHead"></p>
+  <div id="vocBody"></div>
+</div></section>
+
 <section class="view" id="v-cards"><div class="wrap">
   <div class="grid2">
     <div>
@@ -403,7 +448,10 @@ td.fa{font-size:16px}
   <div class="scroll"><table id="logTbl"></table></div>
 </div></section>
 
+<div class="exov" id="ex" hidden role="dialog" aria-modal="true" aria-labelledby="exTitle"><div class="exin"><div class="exhead"><span id="exTitle"></span><span class="row"><span id="exProg" class="mut"></span><button data-act="exclose">Close</button></span></div><div class="exbar"><i id="exBar"></i></div><div id="exBody"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
+<script src="units-a1.js"></script>
+<script src="vocab.js"></script>
 
 <script>
 {
@@ -422,7 +470,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const fmtDate=s=>parse(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 let toastT;
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)};
-const LAT=/[A-Za-zÀ-ÿŒœ0-9][A-Za-zÀ-ÿŒœ0-9’'\s\/\-+→()…,.?!«»]*[A-Za-zÀ-ÿŒœ0-9’')…?!»]|[A-Za-zÀ-ÿŒœ0-9]/g;
+const LAT=/[A-Za-zÀ-ÿŒœ0-9][A-Za-zÀ-ÿŒœ0-9’'\s\/\-+→()…,.?!]*[A-Za-zÀ-ÿŒœ0-9’')…?!]|[A-Za-zÀ-ÿŒœ0-9]/g;
 const faHtml=s=>{let o='',i=0;String(s??'').replace(LAT,(m,at)=>{o+=esc(s.slice(i,at))+'<bdi dir="ltr" lang="fr">'+esc(m)+'</bdi>';i=at+m.length;return m});return o+esc(String(s??'').slice(i))};
 const faEl=(t,c,s)=>{const e=el(t,c);e.lang='fa';e.innerHTML=faHtml(s);return e};
 const SPK='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
@@ -431,7 +479,9 @@ const SPK='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9
 let frVoice=null;const canSpeak='speechSynthesis' in window;
 function pickVoice(){try{const vs=speechSynthesis.getVoices();frVoice=vs.find(v=>/^fr[-_]FR/i.test(v.lang))||vs.find(v=>/^fr/i.test(v.lang))||null}catch(e){}}
 if(canSpeak){try{pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
-function speak(t,rate){if(!canSpeak){toast('Audio isn’t available in this browser');return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=rate||0.9;speechSynthesis.speak(u)}catch(e){toast('Audio isn’t available here')}}
+const sayable=t=>String(t).replace(/\((m|f|e|s|es)\)/g,'').replace(/\s*\/\s*/g,', ').replace(/…/g,'').replace(/\s—\s/g,', ').trim();
+function speakList(list,rate){if(!canSpeak){toast('Audio isn’t available in this browser');return}try{speechSynthesis.cancel();const fr=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));list.forEach(([txt,who])=>{const u=new SpeechSynthesisUtterance(sayable(txt));u.lang='fr-FR';const v=(who!=null&&fr.length>1)?fr[who%fr.length]:frVoice;if(v)u.voice=v;u.rate=rate||0.9;speechSynthesis.speak(u)})}catch(e){toast('Audio isn’t available here')}}
+function speak(t,rate){t=sayable(t);if(!canSpeak){toast('Audio isn’t available in this browser');return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=rate||0.9;speechSynthesis.speak(u)}catch(e){toast('Audio isn’t available here')}}
 
 /* ---------- content ---------- */
 const SKILLS=['Édito Livre','Édito Cahier','Class','Flashcards / vocab','Listening','Reading','Writing','Speaking','Grammar review','TEF mock'];
@@ -460,11 +510,11 @@ const PHASES=[
 const TOTALH=PHASES.reduce((a,p)=>a+p.h,0);
 
 const UNITS=[
-{t:'Découverte',en:'Getting started: greetings, alphabet, numbers 0–20',goals:'Greet people, spell your name, count to 20, and get by in the classroom.',
+{t:'Bienvenue !',en:'Welcome: greetings, alphabet, numbers, dates',goals:'Greet people, spell your name, count to 31, give the date, and get by in the classroom.',
  g:{h:'Tu or vous?',en:'Use tu with friends, family and children. Use vous with strangers, at work, and for more than one person. In the TEF speaking test, always use vous with the examiner.',fa:'«tu» را برای دوستان، خانواده و بچه‌ها به کار ببرید و «vous» را برای غریبه‌ها، محیط کار و برای جمع. در آزمون شفاهی TEF همیشه به ممتحن «vous» بگویید.',ex:['Bonjour madame, comment allez-vous ?','Salut Léa, ça va ?','Je m’appelle Sara. Et vous ?']},
  v:[['bonjour','hello, good morning','سلام، روز بخیر'],['bonsoir','good evening','عصر بخیر'],['salut','hi / bye (informal)','سلام / خداحافظ (خودمانی)'],['au revoir','goodbye','خداحافظ'],['merci','thank you','ممنون، متشکرم'],['s’il vous plaît','please (formal)','لطفاً'],['excusez-moi','excuse me','ببخشید'],['oui / non','yes / no','بله / نه'],['je ne comprends pas','I don’t understand','متوجه نمی‌شوم'],['répétez, s’il vous plaît','please repeat','لطفاً تکرار کنید'],['comment ça s’écrit ?','how do you spell it?','چطور نوشته می‌شود؟'],['un, deux, trois','one, two, three','یک، دو، سه'],['dix','ten','ده'],['douze','twelve','دوازده'],['vingt','twenty','بیست']],
  q:[['You meet your new teacher. You say:',['Bonjour, comment allez-vous ?','Salut, ça va ?','Ciao !']],['« Je ne comprends pas » means:',['I don’t understand','I don’t know','I’m not here']],['How do you write 12?',['douze','deuze','dix-deux']],['Which is informal?',['Salut !','Bonjour madame.','Excusez-moi.']]]},
-{t:'Je suis…',en:'Introducing yourself: identity, nationality, job',goals:'Say your name, age, nationality, city, job and languages, and ask others.',
+{t:'Je suis…',en:'Introducing yourself: identity, countries, numbers',goals:'Say your name, age, nationality, city, job and languages, and ask others.',
  g:{h:'être and avoir',en:'être (to be): je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont. avoir (to have): j’ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont. French uses avoir for age, exactly like Persian: J’ai 30 ans.',fa:'être یعنی «بودن» و avoir یعنی «داشتن». برای سن از avoir استفاده می‌شود، دقیقاً مثل فارسی: J’ai 30 ans یعنی «سی سال دارم». نگویید Je suis 30 ans.',ex:['Je suis iranien. J’habite à Téhéran.','Elle a 28 ans, elle est ingénieure.','Nous parlons persan et anglais.']},
  v:[['je m’appelle…','my name is…','اسم من … است'],['j’habite à…','I live in…','در … زندگی می‌کنم'],['iranien / iranienne','Iranian (m / f)','ایرانی (مذکر / مؤنث)'],['la nationalité','nationality','ملیت'],['le pays','country','کشور'],['la ville','city','شهر'],['le métier','job, profession','شغل، حرفه'],['un ingénieur / une ingénieure','engineer','مهندس'],['un médecin','doctor','پزشک'],['un étudiant / une étudiante','student','دانشجو'],['parler','to speak','صحبت کردن'],['l’anglais','English (language)','زبان انگلیسی'],['le persan','Persian (language)','زبان فارسی'],['marié / mariée','married','متأهل'],['célibataire','single','مجرد']],
  q:[['Nous ___ iraniens.',['sommes','êtes','sont']],['“I’m 28 years old”',['J’ai 28 ans.','Je suis 28 ans.','J’ai 28 années.']],['Elle ___ à Téhéran.',['habite','habites','habitent']],['“She is Iranian”',['Elle est iranienne.','Elle est iranien.','Elle a iranienne.']]]},
@@ -472,7 +522,7 @@ const UNITS=[
  g:{h:'Possessives and negation',en:'Possessives agree with the thing owned, not the owner: mon père, ma mère, mes parents, whether you’re a man or a woman. Before a vowel, use mon even for feminine nouns: mon amie. Negation wraps around the verb: je ne parle pas, je n’aime pas.',fa:'صفت ملکی با «چیزِ مالکیت‌شده» مطابقت می‌کند، نه با صاحبش: mon père، ma mère، mes parents. قبل از حرف صدادار، حتی برای اسم مؤنث، mon می‌آید: mon amie. منفی‌سازی دور فعل قرار می‌گیرد: je ne parle pas یعنی «صحبت نمی‌کنم».',ex:['Ma sœur s’appelle Nina.','Mon amie est française.','Je n’aime pas le football, j’adore la musique.']},
  v:[['la famille','family','خانواده'],['le père / la mère','father / mother','پدر / مادر'],['les parents','parents','پدر و مادر، والدین'],['le frère / la sœur','brother / sister','برادر / خواهر'],['le mari','husband','شوهر'],['la femme','wife; woman','همسر؛ زن'],['les enfants','children','بچه‌ها'],['le fils','son','پسر (فرزند)'],['la fille','daughter; girl','دختر'],['les grands-parents','grandparents','پدربزرگ و مادربزرگ'],['aimer','to like, to love','دوست داشتن'],['adorer','to love (a lot)','عاشق … بودن'],['détester','to hate','متنفر بودن'],['le sport','sport','ورزش'],['lire','to read','خواندن']],
  q:[['___ sœur s’appelle Nina.',['Ma','Mon','Mes']],['___ amie est française.',['Mon','Ma','Mes']],['Je ___ aime ___ le sport.',['n’ … pas','ne … pas','pas … ne']],['Your mother’s parents are your…',['grands-parents','cousins','oncles']]]},
-{t:'Qu’est-ce qu’on mange ?',en:'Food, shopping, prices',goals:'Buy food, ask prices, order in a café or restaurant.',
+{t:'Qu’est-ce qu’on mange ?',en:'Food, shops, quantities',goals:'Buy food, ask prices, order in a café or restaurant.',
  g:{h:'Partitive articles: du, de la, de l’, des',en:'For an amount you don’t specify, use du / de la / de l’ / des: Je mange du pain, je bois de l’eau. After a negative or a quantity they all become de: Je ne mange pas de viande. Un kilo de pommes. Persian has no articles, so this is the most common mistake Persian speakers make. Say the article every single time.',fa:'برای مقدار نامشخص از du / de la / de l’ / des استفاده کنید: Je bois de l’eau. بعد از منفی یا بعد از مقدار، همه به de تبدیل می‌شوند: Je ne mange pas de viande. فارسی حرف تعریف ندارد، پس این رایج‌ترین اشتباه فارسی‌زبان‌هاست. هر بار حرف تعریف را بگویید.',ex:['Je voudrais du fromage et de l’eau, s’il vous plaît.','Je ne mange pas de viande.','Un kilo de tomates, c’est combien ?']},
  v:[['le pain','bread','نان'],['l’eau (f)','water','آب'],['le fromage','cheese','پنیر'],['la viande','meat','گوشت'],['le poulet','chicken','مرغ'],['le poisson','fish','ماهی'],['les légumes','vegetables','سبزیجات'],['une pomme','apple','سیب'],['le riz','rice','برنج'],['le thé','tea','چای'],['un kilo de…','a kilo of…','یک کیلو …'],['combien ça coûte ?','how much does it cost?','قیمتش چند است؟'],['l’addition (f)','the bill (restaurant)','صورت‌حساب'],['je voudrais…','I would like…','… می‌خواستم (مؤدبانه)'],['prendre','to take; to have (food, drink)','گرفتن؛ خوردن']],
  q:[['Je bois ___ eau.',['de l’','du','de la']],['Je ne mange pas ___ viande.',['de','de la','du']],['Ordering politely in a café:',['Je voudrais un thé, s’il vous plaît.','Donne-moi un thé.','Je veux thé.']],['Nous ___ le bus.',['prenons','prenez','prennent']]]},
@@ -480,38 +530,30 @@ const UNITS=[
  g:{h:'à + le = au, and the imperative',en:'à + le becomes au, à + les becomes aux. à la and à l’ don’t change: Je vais au cinéma, à la gare, à l’hôpital, aux toilettes. It’s the same with de: de + le = du, de + les = des. Give directions with the imperative: Tournez à gauche, allez tout droit, prenez la deuxième rue.',fa:'à + le می‌شود au و à + les می‌شود aux؛ à la و à l’ تغییر نمی‌کنند: Je vais au cinéma. برای آدرس دادن از فعل امر استفاده می‌شود: Tournez à gauche یعنی «به چپ بپیچید».',ex:['Je vais au travail en métro.','Allez tout droit, puis tournez à droite.','La pharmacie est en face de la banque.']},
  v:[['la rue','street','خیابان'],['la gare','train station','ایستگاه قطار'],['le métro','subway, metro','مترو'],['l’arrêt de bus (m)','bus stop','ایستگاه اتوبوس'],['à gauche','on the left','سمت چپ'],['à droite','on the right','سمت راست'],['tout droit','straight ahead','مستقیم'],['à côté de','next to','کنارِ'],['en face de','opposite','روبه‌روی'],['près de','near','نزدیکِ'],['loin de','far from','دور از'],['la pharmacie','pharmacy','داروخانه'],['le quartier','neighbourhood','محله'],['aller','to go','رفتن'],['traverser','to cross','عبور کردن، رد شدن']],
  q:[['Je vais ___ cinéma.',['au','à le','à la']],['Elle va ___ toilettes.',['aux','à les','au']],['“Turn right” (to a stranger)',['Tournez à droite.','Tourne à droite.','Tournez à gauche.']],['La banque est ___ la pharmacie (opposite).',['en face de','à côté de','loin de']]]},
-{t:'C’est tendance !',en:'Clothes, colours, weather',goals:'Describe clothes, ask for a size, comment on price, talk about the weather and your plans.',
+{t:'C’est tendance !',en:'Clothes, weather, objects',goals:'Describe clothes, ask for a size, comment on price, talk about the weather and your plans.',
  g:{h:'Adjective agreement and the near future',en:'Adjectives agree in gender and number: un pull vert, une robe verte, des chaussures vertes. Most go after the noun, as in Persian. A few short common ones go before: beau, grand, petit, bon, nouveau, jeune, vieux. Near future = aller + infinitive: Demain, il va pleuvoir. Je vais acheter cette veste.',fa:'صفت از نظر جنس و تعداد با اسم مطابقت می‌کند و معمولاً بعد از اسم می‌آید، مثل فارسی («لباس سبز»). آیندهٔ نزدیک = aller + مصدر: Je vais acheter یعنی «می‌خواهم بخرم / قرار است بخرم».',ex:['Cette robe blanche est trop chère.','Je cherche un grand manteau noir.','Ce week-end, il va faire froid.']},
  v:[['le pantalon','trousers','شلوار'],['la chemise','shirt','پیراهن'],['la robe','dress','پیراهن زنانه'],['la veste','jacket','کت'],['le manteau','coat','پالتو'],['les chaussures','shoes','کفش'],['la taille','size (clothes)','سایز'],['rouge / bleu / noir','red / blue / black','قرمز / آبی / سیاه'],['blanc / blanche','white (m / f)','سفید'],['cher / chère','expensive','گران'],['il fait chaud','it’s hot','هوا گرم است'],['il fait froid','it’s cold','هوا سرد است'],['il pleut','it’s raining','باران می‌بارد'],['il neige','it’s snowing','برف می‌بارد'],['ce / cette / ces','this, that / these','این / این‌ها']],
  q:[['une robe ___',['blanche','blanc','blancs']],['___ manteau est cher.',['Ce','Cette','Ces']],['___ homme est grand. (before a vowel)',['Cet','Ce','Cette']],['“Tomorrow it’s going to rain”',['Demain, il va pleuvoir.','Demain, il a plu.','Demain, il pleuvait.']]]},
-{t:'Qu’est-ce qu’on fait aujourd’hui ?',en:'Daily routine, time, invitations',goals:'Tell the time, describe your day, invite someone, accept or refuse.',
+{t:'Qu’est-ce qu’on fait aujourd’hui ?',en:'Daily routine, going out, describing people',goals:'Tell the time, describe your day, invite someone, accept or refuse.',
  g:{h:'Reflexive verbs, pouvoir and vouloir',en:'Daily-routine verbs are often reflexive: je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent. To invite: Tu veux venir au cinéma ? To answer: Oui, je veux bien ! / Désolé, je ne peux pas.',fa:'فعل‌های بازتابی مثل se lever («بیدار شدن، بلند شدن») یک ضمیر اضافه دارند: je me lève. برای دعوت: Tu veux venir ? یعنی «می‌خواهی بیایی؟»؛ برای رد کردن: Désolé, je ne peux pas.',ex:['Je me lève à sept heures et demie.','Tu veux sortir ce soir ?','Désolée, je ne peux pas, je travaille.']},
  v:[['se lever','to get up','بلند شدن (از خواب)'],['se réveiller','to wake up','بیدار شدن'],['se coucher','to go to bed','خوابیدن، به رختخواب رفتن'],['le matin','morning','صبح'],['l’après-midi (m)','afternoon','بعدازظهر'],['le soir','evening','عصر، شب'],['quelle heure est-il ?','what time is it?','ساعت چند است؟'],['et demie','half past','و نیم'],['et quart','quarter past','و ربع'],['toujours','always','همیشه'],['souvent','often','اغلب'],['parfois','sometimes','گاهی'],['ne … jamais','never','هرگز'],['pouvoir','can, to be able to','توانستن'],['vouloir','to want','خواستن']],
  q:[['Nous ___ levons à 7 h.',['nous','se','vous']],['8:30',['Il est huit heures et demie.','Il est huit heures et quart.','Il est huit et demi.']],['Tu ___ venir ce soir ?',['veux','voulez','veut']],['Je ne sors ___ le lundi. (never)',['jamais','toujours','souvent']]]},
-{t:'Chez moi',en:'Home and housing',goals:'Describe your home, find a flat, say where things are, compare two places.',
- g:{h:'Comparisons and il y a',en:'plus … que (more … than), moins … que (less … than), aussi … que (as … as): Mon appartement est plus grand que ton studio. bon becomes meilleur. Il y a means “there is / there are”: Il y a deux chambres.',fa:'مقایسه: plus … que یعنی «…تر از»، moins … que یعنی «کمتر از» و aussi … que یعنی «به اندازهٔ». bon در مقایسه می‌شود meilleur («بهتر»). Il y a یعنی «… هست / وجود دارد».',ex:['Il y a une grande cuisine et deux chambres.','Le loyer est moins cher que dans le centre.','Le livre est sur la table.']},
+{t:'Chez moi !',en:'Home: housing, rules, problems',goals:'Describe your home, understand house rules, explain a problem and apologise in a message.',
+ g:{h:'House rules: il faut, il est interdit de',en:'To give rules, use il faut + infinitive (Il faut fermer la porte) or il est interdit de + infinitive (Il est interdit de fumer). Signs often use a negative infinitive: Ne pas fumer. In notes to neighbours, people write Merci de + infinitive: Merci de ne pas faire de bruit après 22 h.',fa:'برای قوانین: il faut + مصدر («باید…») یا il est interdit de + مصدر («… ممنوع است»). روی تابلوها مصدر منفی: Ne pas fumer. در یادداشت برای همسایه‌ها: Merci de + مصدر.',ex:['Il faut sortir les poubelles le lundi.','Il est interdit de fumer dans l’immeuble.','Merci de ne pas faire de bruit après 22 h.']},
  v:[['l’appartement (m)','flat, apartment','آپارتمان'],['la maison','house','خانه'],['la chambre','bedroom','اتاق خواب'],['la cuisine','kitchen','آشپزخانه'],['la salle de bains','bathroom','حمام'],['le salon','living room','اتاق نشیمن، پذیرایی'],['le loyer','rent','اجاره‌بها'],['le lit','bed','تخت'],['la chaise','chair','صندلی'],['sur','on','روی'],['sous','under','زیر'],['dans','in','داخل، در'],['devant','in front of','جلوی'],['derrière','behind','پشتِ'],['lumineux / lumineuse','bright, full of light','پرنور']],
- q:[['Le studio est ___ grand ___ l’appartement. (smaller)',['moins … que','plus … que','aussi … comme']],['Ce café est ___ que l’autre. (better)',['meilleur','plus bon','mieux']],['“There are three bedrooms”',['Il y a trois chambres.','Il est trois chambres.','Il a trois chambres.']],['Le chat est ___ la table. (under)',['sous','sur','dans']]]},
-{t:'En forme !',en:'Body, health, sport',goals:'Say what hurts, make a doctor’s appointment, give health advice.',
+ q:[['“You must close the door”',['Il faut fermer la porte.','Il faut ferme la porte.','Il fait fermer la porte.']],['Il est interdit ___ fumer.',['de','à','pour']],['“There are three bedrooms”',['Il y a trois chambres.','Il est trois chambres.','Il a trois chambres.']],['Le chat est ___ la table. (under)',['sous','sur','dans']]]},
+{t:'En forme !',en:'Body, health, sport, emotions',goals:'Say what hurts, make a doctor’s appointment, give health advice.',
  g:{h:'avoir mal à, il faut',en:'Say what hurts with avoir mal à + body part, using the contractions: j’ai mal à la tête, au dos, aux dents. Give general advice with il faut / il ne faut pas + infinitive: Il faut boire de l’eau. Il ne faut pas fumer.',fa:'برای درد: avoir mal à + عضو بدن، مثلاً j’ai mal à la tête یعنی «سرم درد می‌کند». برای توصیه: Il faut + مصدر یعنی «باید …» و Il ne faut pas یعنی «نباید …».',ex:['J’ai mal à la gorge depuis hier.','Il faut dormir huit heures.','Ne mangez pas trop de sucre !']},
  v:[['la tête','head','سر'],['le dos','back','کمر، پشت'],['le ventre','stomach, belly','شکم'],['la gorge','throat','گلو'],['les dents','teeth','دندان‌ها'],['le bras','arm','بازو'],['la jambe','leg','پا (ساق)'],['le pied','foot','پا (کف پا)'],['malade','ill, sick','بیمار'],['la fièvre','fever','تب'],['le rendez-vous','appointment','نوبت، قرار ملاقات'],['le médicament','medicine','دارو'],['fatigué / fatiguée','tired','خسته'],['se reposer','to rest','استراحت کردن'],['courir','to run','دویدن']],
  q:[['J’ai mal ___ dos.',['au','à la','aux']],['J’ai mal ___ dents.',['aux','au','à les']],['“You must sleep eight hours”',['Il faut dormir huit heures.','Il faut dors huit heures.','Il fait dormir huit heures.']],['“Don’t smoke!” (vous)',['Ne fumez pas !','Pas fumez !','Ne fumer pas !']]]},
-{t:'Bonnes vacances !',en:'Travel and the past',goals:'Book a trip, and tell what you did on holiday.',
+{t:'Bonnes vacances !',en:'Holidays, travel, nature',goals:'Book a trip, describe and compare places, and tell what you did on holiday.',
  g:{h:'Passé composé with avoir and être',en:'Passé composé = avoir or être in the present + past participle. Most verbs use avoir: j’ai visité, j’ai mangé, j’ai pris, j’ai fait. About 15 verbs of movement or change use être, and the participle agrees with the subject: je suis allé(e), elle est partie, nous sommes arrivés. Reflexive verbs also use être: je me suis levé(e).',fa:'زمان گذشته (passé composé) = فعل کمکی avoir یا être + اسم مفعول. بیشتر فعل‌ها با avoir صرف می‌شوند. فعل‌های حرکتی (aller، venir، partir، arriver و …) با être صرف می‌شوند و اسم مفعول با فاعل مطابقت می‌کند: elle est partie.',ex:['L’année dernière, nous sommes allés à Lyon.','J’ai réservé un hôtel près de la gare.','Elle est arrivée hier soir.']},
  v:[['les vacances','holidays','تعطیلات'],['le voyage','trip','سفر'],['voyager','to travel','سفر کردن'],['l’avion (m)','plane','هواپیما'],['le train','train','قطار'],['l’hôtel (m)','hotel','هتل'],['réserver','to book','رزرو کردن'],['le billet','ticket','بلیت'],['la valise','suitcase','چمدان'],['la plage','beach','ساحل'],['la montagne','mountain','کوه'],['partir','to leave','رفتن، عزیمت کردن'],['arriver','to arrive','رسیدن'],['hier','yesterday','دیروز'],['l’année dernière','last year','سال گذشته']],
  q:[['Hier, nous ___ au musée.',['sommes allés','avons allé','sommes allé']],['Elle ___ une chambre d’hôtel.',['a réservé','est réservée','a réserver']],['J’___ un croissant ce matin.',['ai pris','suis pris','ai prendu']],['Ils ___ à 20 h.',['sont arrivés','ont arrivé','sont arrivé']]]},
-{t:'Au travail !',en:'Work, jobs, CVs',goals:'Talk about your job and experience, read a job ad, handle a simple interview.',
+{t:'Au travail !',en:'Studies and work',goals:'Talk about your job and experience, read a job ad, handle a simple interview.',
  g:{h:'il y a, depuis, pendant',en:'il y a + duration = “ago”: J’ai commencé il y a deux ans. depuis + present tense = something still true: Je travaille ici depuis 2022. Persian does the same thing: «از ۲۰۲۲ اینجا کار می‌کنم». pendant = “for” a finished period: J’ai travaillé à Dubaï pendant trois ans. Negative passé composé: Je n’ai pas fini.',fa:'il y a + مدت یعنی «… پیش». depuis + زمان حال برای کاری است که هنوز ادامه دارد، مثل فارسی: «از ۲۰۲۲ اینجا کار می‌کنم». pendant یعنی «به مدتِ» برای دوره‌ای که تمام شده است.',ex:['Je suis spécialiste en marketing depuis cinq ans.','J’ai changé d’entreprise il y a un an.','Je n’ai pas encore envoyé mon CV.']},
  v:[['le travail','work','کار'],['l’entreprise (f)','company','شرکت'],['le bureau','office; desk','دفتر؛ میز کار'],['le / la collègue','colleague','همکار'],['le patron / la patronne','boss','رئیس'],['le salaire','salary','حقوق'],['le CV','CV, résumé','رزومه'],['l’entretien d’embauche (m)','job interview','مصاحبهٔ کاری'],['le poste','position, job','سمت، موقعیت شغلی'],['l’expérience (f)','experience','تجربه'],['les compétences','skills','مهارت‌ها'],['chercher un emploi','to look for a job','دنبال کار گشتن'],['embaucher','to hire','استخدام کردن'],['la réunion','meeting','جلسه'],['depuis','since, for (still going)','از … (تا حالا)']],
  q:[['“I’ve lived in Tehran for 10 years” (and still do)',['J’habite à Téhéran depuis dix ans.','J’ai habité à Téhéran il y a dix ans.','J’habite à Téhéran pendant dix ans.']],['Il a commencé ___ trois mois.',['il y a','depuis','pendant']],['Je ___ pas ___ le rapport.',['n’ai … fini','ne suis … fini','n’ai … finir']],['« Un entretien d’embauche » is…',['a job interview','a contract','a pay rise']]]},
-{t:'Au grand air',en:'Nature, environment, the future',goals:'Talk about nature and outdoor activities, read a forecast, make predictions and promises.',
- g:{h:'Futur simple',en:'Futur simple = infinitive + -ai, -as, -a, -ons, -ez, -ont: je parlerai, nous finirons. Irregular stems: être → ser-, avoir → aur-, aller → ir-, faire → fer-, pouvoir → pourr-, venir → viendr-. Use it for plans and predictions: Demain, il fera beau.',fa:'آیندهٔ ساده = مصدر + پایانه‌های -ai، -as، -a، -ons، -ez، -ont. ریشه‌های بی‌قاعده: être → ser-، avoir → aur-، aller → ir-، faire → fer-. مثال: Demain, il fera beau یعنی «فردا هوا خوب خواهد بود».',ex:['Demain, il fera beau sur la côte.','Nous irons en forêt ce week-end.','Je recyclerai mes déchets, c’est promis !']},
- v:[['la nature','nature','طبیعت'],['la forêt','forest','جنگل'],['la mer','sea','دریا'],['le lac','lake','دریاچه'],['la randonnée','hike','پیاده‌روی در طبیعت'],['le soleil','sun','خورشید'],['le nuage','cloud','ابر'],['le vent','wind','باد'],['l’environnement (m)','environment','محیط زیست'],['recycler','to recycle','بازیافت کردن'],['les déchets','waste, rubbish','زباله'],['protéger','to protect','محافظت کردن'],['la météo','weather forecast','پیش‌بینی هوا'],['demain','tomorrow','فردا'],['l’été (m)','summer','تابستان']],
- q:[['Demain, il ___ beau.',['fera','faira','fairai']],['Nous ___ en Normandie.',['irons','allerons','irez']],['Je ___ là à 9 h.',['serai','êtrai','sera']],['« Les déchets » are…',['waste','clouds','forests']]]},
-{t:'C’était bien ?',en:'Telling a story, giving opinions',goals:'Describe past events and how things were, and say what you thought of them.',
- g:{h:'Imparfait vs passé composé',en:'The imparfait describes the background in the past: how things were, what used to happen. Take the nous form of the present, drop -ons, add -ais, -ais, -ait, -ions, -iez, -aient: nous parlons → je parlais. Only être is irregular: j’étais. Passé composé tells the event, imparfait sets the scene: Il faisait beau quand nous sommes arrivés.',fa:'ماضی استمراری (imparfait) برای توصیف و عادت در گذشته است: ریشهٔ nous در زمان حال (بدون -ons) + پایانه‌ها. فقط être بی‌قاعده است: j’étais. passé composé «اتفاق» را می‌گوید و imparfait «صحنه» را: «هوا خوب بود وقتی رسیدیم».',ex:['Quand j’étais petit, j’habitais à Shiraz.','Il faisait beau quand nous sommes arrivés.','À mon avis, le film était un peu long.']},
- v:[['c’était…','it was…','… بود'],['génial','great','عالی'],['nul / nulle','rubbish, terrible','افتضاح'],['intéressant','interesting','جالب'],['ennuyeux / ennuyeuse','boring','خسته‌کننده'],['le souvenir','memory; souvenir','خاطره؛ سوغاتی'],['la fête','party','جشن، مهمانی'],['le spectacle','show','نمایش'],['quand j’étais petit(e)','when I was little','وقتی بچه بودم'],['d’habitude','usually','معمولاً'],['à mon avis','in my opinion','به نظر من'],['je pense que…','I think that…','فکر می‌کنم که …'],['raconter','to tell (a story)','تعریف کردن'],['avant','before','قبلاً'],['autrefois','in the past','در گذشته']],
- q:[['Quand j’___ petit, j’habitais à Shiraz.',['étais','été','suis']],['Il ___ beau quand nous sommes arrivés.',['faisait','a fait','fait']],['nous finissons → je ___',['finissais','finirais','finais']],['A good way to start an opinion in the TEF:',['À mon avis, …','Hier, …','Il faut que …']]]}
 ];
 const PRON={"bonjour": "bohn-zhoor", "bonsoir": "bohn-swahr", "salut": "sa-lew", "au revoir": "oh ruh-vwahr", "merci": "mehr-see", "s’il vous plaît": "seel voo pleh", "excusez-moi": "ex-kew-zay mwah", "oui / non": "wee / nohn", "je ne comprends pas": "zhuh nuh kohn-prahn pah", "répétez, s’il vous plaît": "ray-pay-tay, seel voo pleh", "comment ça s’écrit ?": "koh-mahn sa say-kree", "un, deux, trois": "uhn, duh, trwah", "dix": "dees", "douze": "dooz", "vingt": "van", "je m’appelle…": "zhuh ma-pel", "j’habite à…": "zha-beet ah", "iranien / iranienne": "ee-ra-nyan / ee-ra-nyen", "la nationalité": "la na-syo-na-lee-tay", "le pays": "luh pay-ee", "la ville": "la veel", "le métier": "luh may-tyay", "un ingénieur / une ingénieure": "uhn an-zhay-nyuhr / ewn an-zhay-nyuhr", "un médecin": "uhn mayd-san", "un étudiant / une étudiante": "uhn ay-tew-dyahn / ewn ay-tew-dyahnt", "parler": "par-lay", "l’anglais": "lahn-gleh", "le persan": "luh pehr-sahn", "marié / mariée": "ma-ryay (both)", "célibataire": "say-lee-ba-tehr", "la famille": "la fa-mee", "le père / la mère": "luh pehr / la mehr", "les parents": "lay pa-rahn", "le frère / la sœur": "luh frehr / la suhr", "le mari": "luh ma-ree", "la femme": "la fam", "les enfants": "lay-zahn-fahn", "le fils": "luh fees", "la fille": "la fee", "les grands-parents": "lay grahn-pa-rahn", "aimer": "eh-may", "adorer": "a-do-ray", "détester": "day-tes-tay", "le sport": "luh spor", "lire": "leer", "le pain": "luh pan", "l’eau (f)": "loh", "le fromage": "luh fro-mazh", "la viande": "la vyahnd", "le poulet": "luh poo-leh", "le poisson": "luh pwa-sohn", "les légumes": "lay lay-gewm", "une pomme": "ewn pom", "le riz": "luh ree", "le thé": "luh tay", "un kilo de…": "uhn kee-loh duh", "combien ça coûte ?": "kohn-byan sa koot", "l’addition (f)": "la-dee-syohn", "je voudrais…": "zhuh voo-dreh", "prendre": "prahn-druh", "la rue": "la rew", "la gare": "la gar", "le métro": "luh may-troh", "l’arrêt de bus (m)": "la-reh duh bews", "à gauche": "ah gohsh", "à droite": "ah drwat", "tout droit": "too drwah", "à côté de": "ah koh-tay duh", "en face de": "ahn fas duh", "près de": "preh duh", "loin de": "lwan duh", "la pharmacie": "la far-ma-see", "le quartier": "luh kar-tyay", "aller": "a-lay", "traverser": "tra-vehr-say", "le pantalon": "luh pahn-ta-lohn", "la chemise": "la shuh-meez", "la robe": "la rob", "la veste": "la vest", "le manteau": "luh mahn-toh", "les chaussures": "lay shoh-sewr", "la taille": "la tie", "rouge / bleu / noir": "roozh / bluh / nwahr", "blanc / blanche": "blahn / blahnsh", "cher / chère": "shehr (both)", "il fait chaud": "eel feh shoh", "il fait froid": "eel feh frwah", "il pleut": "eel pluh", "il neige": "eel nezh", "ce / cette / ces": "suh / set / say", "se lever": "suh luh-vay", "se réveiller": "suh ray-veh-yay", "se coucher": "suh koo-shay", "le matin": "luh ma-tan", "l’après-midi (m)": "la-preh mee-dee", "le soir": "luh swahr", "quelle heure est-il ?": "kel uhr eh-teel", "et demie": "ay duh-mee", "et quart": "ay kar", "toujours": "too-zhoor", "souvent": "soo-vahn", "parfois": "par-fwah", "ne … jamais": "nuh … zha-meh", "pouvoir": "poo-vwahr", "vouloir": "voo-lwahr", "l’appartement (m)": "la-par-tuh-mahn", "la maison": "la meh-zohn", "la chambre": "la shahm-bruh", "la cuisine": "la kwee-zeen", "la salle de bains": "la sal duh ban", "le salon": "luh sa-lohn", "le loyer": "luh lwa-yay", "le lit": "luh lee", "la chaise": "la shez", "sur": "sewr", "sous": "soo", "dans": "dahn", "devant": "duh-vahn", "derrière": "deh-ryehr", "lumineux / lumineuse": "lew-mee-nuh / lew-mee-nuhz", "la tête": "la tet", "le dos": "luh doh", "le ventre": "luh vahn-truh", "la gorge": "la gorzh", "les dents": "lay dahn", "le bras": "luh brah", "la jambe": "la zhahnb", "le pied": "luh pyay", "malade": "ma-lad", "la fièvre": "la fyeh-vruh", "le rendez-vous": "luh rahn-day-voo", "le médicament": "luh may-dee-ka-mahn", "fatigué / fatiguée": "fa-tee-gay (both)", "se reposer": "suh ruh-poh-zay", "courir": "koo-reer", "les vacances": "lay va-kahns", "le voyage": "luh vwa-yazh", "voyager": "vwa-ya-zhay", "l’avion (m)": "la-vyohn", "le train": "luh tran", "l’hôtel (m)": "loh-tel", "réserver": "ray-zehr-vay", "le billet": "luh bee-yeh", "la valise": "la va-leez", "la plage": "la plazh", "la montagne": "la mohn-ta-nyuh", "partir": "par-teer", "arriver": "a-ree-vay", "hier": "ee-yehr", "l’année dernière": "la-nay dehr-nyehr", "le travail": "luh tra-vye", "l’entreprise (f)": "lahn-truh-preez", "le bureau": "luh bew-roh", "le / la collègue": "luh / la ko-leg", "le patron / la patronne": "luh pa-trohn / la pa-tron", "le salaire": "luh sa-lehr", "le CV": "luh say-vay", "l’entretien d’embauche (m)": "lahn-truh-tyan dahn-bohsh", "le poste": "luh post", "l’expérience (f)": "lex-pay-ryahns", "les compétences": "lay kohn-pay-tahns", "chercher un emploi": "shehr-shay uhn ahn-plwah", "embaucher": "ahn-boh-shay", "la réunion": "la ray-ew-nyohn", "depuis": "duh-pwee", "la nature": "la na-tewr", "la forêt": "la fo-reh", "la mer": "la mehr", "le lac": "luh lak", "la randonnée": "la rahn-do-nay", "le soleil": "luh so-lay", "le nuage": "luh new-azh", "le vent": "luh vahn", "l’environnement (m)": "lahn-vee-ron-mahn", "recycler": "ruh-see-klay", "les déchets": "lay day-sheh", "protéger": "pro-tay-zhay", "la météo": "la may-tay-oh", "demain": "duh-man", "l’été (m)": "lay-tay", "c’était…": "say-teh", "génial": "zhay-nyal", "nul / nulle": "newl (both)", "intéressant": "an-tay-reh-sahn", "ennuyeux / ennuyeuse": "ahn-nwee-yuh / ahn-nwee-yuhz", "le souvenir": "luh soo-vuh-neer", "la fête": "la fet", "le spectacle": "luh spek-ta-kluh", "quand j’étais petit(e)": "kahn zhay-teh puh-tee (puh-teet)", "d’habitude": "da-bee-tewd", "à mon avis": "ah moh-na-vee", "je pense que…": "zhuh pahns kuh", "raconter": "ra-kohn-tay", "avant": "a-vahn", "autrefois": "oh-truh-fwah"};
 const GRAMMAR={
@@ -553,7 +595,7 @@ const SPROMPTS={
 
 /* ---------- state ---------- */
 const LS='fr-tef-app-v1';
-function defaults(){const t=today();return{settings:{start:t,exam:ymd(addDays(parse(t),364)),newPerDay:15,counts:{A2:12,B1:12,B2:12}},units:{},names:{},gram:{},daily:{},newDay:{d:'',n:0},level:'A1',updated:0}}
+function defaults(){const t=today();return{settings:{start:t,exam:ymd(addDays(parse(t),364)),newPerDay:15,counts:{A2:12,B1:12,B2:12}},units:{},names:{},voc:{},gram:{},daily:{},newDay:{d:'',n:0},level:'A1',updated:0}}
 let S=defaults(),SRS={},LOG=[],CUSTOM=[],MOCKS=[];
 try{const raw=localStorage.getItem(LS);if(raw){const o=JSON.parse(raw);if(o.S)S=Object.assign(defaults(),o.S);SRS=o.SRS||{};LOG=o.LOG||[];CUSTOM=o.CUSTOM||[];MOCKS=o.MOCKS||[]}}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({S,SRS,LOG,CUSTOM,MOCKS}))}catch(e){}};
@@ -573,7 +615,7 @@ const totalMin=()=>LOG.reduce((a,e)=>a+(+e.min||0),0);
 function streak(){const days=new Set(LOG.map(e=>e.date));let d=new Date(),n=0;if(!days.has(ymd(d)))d=addDays(d,-1);while(days.has(ymd(d))){n++;d=addDays(d,-1)}return n}
 
 /* ---------- cards ---------- */
-function allCards(){const out=[];UNITS.forEach((u,i)=>{if(S.units['A1-'+i]?.deck)u.v.forEach((w,j)=>out.push({id:'u'+i+'-'+j,fr:w[0],en:w[1],fa:w[2],pr:PRON[w[0]]||'',tag:'Unité '+i}))});CUSTOM.forEach(c=>out.push({id:c.id,fr:c.fr,en:c.en,fa:c.fa||'',pr:c.pr||'',tag:'My words'}));return out}
+function allCards(){const out=[];UNITS.forEach((u,i)=>{const st=S.units['A1-'+i]||{},x=(window.A1X||[])[i]||{};if(st.deck){u.v.forEach((w,j)=>out.push({id:'u'+i+'-'+j,fr:w[0],en:w[1],fa:w[2],pr:PRON[w[0]]||'',tag:'Unité '+i}));(x.w||[]).forEach((w,j)=>out.push({id:'u'+i+'-x'+j,fr:w[0],en:w[1],fa:w[2],pr:w[3]||'',tag:'Unité '+i}))}if(st.pdeck)(x.p||[]).forEach((w,j)=>out.push({id:'u'+i+'-p'+j,fr:w[0],en:w[1],fa:w[2],pr:w[3]||'',tag:'Unité '+i+' · phrase'}))});(window.VOC||[]).forEach((c,n)=>{if((VS()[n]||{}).deck)c.w.forEach((w,j)=>out.push({id:'v'+n+'-'+j,fr:w[0],en:w[1],fa:w[2],pr:w[3]||'',tag:'Vocab '+(n+1)}))});CUSTOM.forEach(c=>out.push({id:c.id,fr:c.fr,en:c.en,fa:c.fa||'',pr:c.pr||'',tag:c.ch!=null?'Vocab '+(c.ch+1)+' · my word':'My words'}));return out}
 function queue(){const t=today(),cards=allCards();const due=cards.filter(c=>SRS[c.id]&&SRS[c.id].due<=t);const nw=cards.filter(c=>!SRS[c.id]);if(S.newDay.d!==t)S.newDay={d:t,n:0};const left=Math.max(0,(+S.settings.newPerDay||0)-S.newDay.n);return{due,nw:nw.slice(0,left),cards}}
 function grade(id,g){const t=today();const isNew=!SRS[id];let c=SRS[id]?Object.assign({},SRS[id]):{ivl:0,ef:2.5,reps:0};
  if(g===0){c.reps=0;c.ivl=0;c.ef=Math.max(1.3,c.ef-0.2)}
@@ -593,7 +635,7 @@ function renderToday(){
  $('rlab').innerHTML=PHASES.map(x=>`<div style="width:${(x.w[1]-x.w[0]+1)/52*100}%">${x.id==='TEF'?'C1':x.id}</div>`).join('');
  $('marker').style.left='calc('+Math.min(100,d/364*100)+'% - 2px)';
  const hrs=totalMin()/60,plan=plannedHours(d+1),q=queue();
- const doneA1=UNITS.filter((u,i)=>S.units['A1-'+i]?.l&&S.units['A1-'+i]?.c).length;
+ const doneA1=UNITS.filter((u,i)=>unitDone(S.units['A1-'+i]||{})===6).length;renderCur();
  $('stats').innerHTML=[[hrs.toFixed(1)+' h','studied so far'],[Math.round(plan)+' h','planned by today'],[q.due.length+q.nw.length,'cards to review'],[streak()+(streak()===1?' day':' days'),'study streak'],[doneA1+' / '+UNITS.length,'Édito A1 units done']].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
  const gap=hrs-plan;
  $('pace').innerHTML=d<6?`<div class="alert good">Week one: build the habit first. Log every session, even 15 minutes. The pace check starts next week.</div>`:gap<-plan*0.1?`<div class="alert"><b>${Math.round(-gap)} hours behind plan.</b> At this pace you won’t reach NCLC 9 by ${esc(fmtDate(S.settings.exam))}. Catch up with one extra hour a day for ${Math.ceil(-gap/7)} weeks, or move the exam date in Settings. Don’t pay for an exam you aren’t ready for.</div>`:`<div class="alert good"><b>On pace.</b> You’re ${gap>=0?Math.round(gap)+' hours ahead of':'within 10% of'} the plan.</div>`;
@@ -621,7 +663,7 @@ function renderEdito(){
  const box=$('editoBody');
  if(L==='A1'){
   box.innerHTML=UNITS.map((u,i)=>{const k='A1-'+i,st=S.units[k]||{},name=S.names[k]||u.t;
-   return `<details class="unit" data-u="${i}"><summary><span class="un">${i}</span><span><span class="ut">${esc(name)}</span><br><span class="ue">${esc(u.en)}</span></span><span class="chips"><span class="chip ${st.l?'ok':''}">Livre</span><span class="chip ${st.c?'ok':''}">Cahier</span><span class="chip ${st.qs>=4?'ok':''}">Quiz ${st.qs!=null?st.qs+'/4':''}</span>${st.deck?'<span class="chip ok">In deck</span>':''}</span></summary><div class="ubody"></div></details>`}).join('');
+   return `<details class="unit" data-u="${i}"><summary><span class="un">${i}</span><span><span class="ut">${esc(name)}</span><br><span class="ue">${esc(u.en)}</span></span><span class="chips">${headChips(k)}</span></summary><div class="ubody"></div></details>`}).join('');
  }else if(L==='C1'){
   box.innerHTML=`<p>Édito stops at B2 in most classes, so here’s what to add on top for the last stretch to NCLC 9.</p><div class="gl">${GRAMMAR.C1.map((g,i)=>`<label><input type="checkbox" data-gram="C1-${i}" ${S.gram['C1-'+i]?'checked':''}><span>${esc(g)}</span></label>`).join('')}</div>`;
  }else{
@@ -629,17 +671,154 @@ function renderEdito(){
   box.innerHTML=`<div class="grid2"><div><h3>Units</h3><div class="row" style="margin-bottom:10px"><label for="ucount" style="margin:0">Units in your Édito ${L}</label><input id="ucount" type="number" min="1" max="20" value="${n}" style="width:90px" data-lvlcount="${L}"></div><div class="ugrid">${Array.from({length:n},(_,i)=>{const k=L+'-'+(i+1),st=S.units[k]||{};return `<div class="card"><b>Unité ${i+1}</b><div class="ticks" style="margin:6px 0 0"><label><input type="checkbox" data-tick="${k}|l" ${st.l?'checked':''}>Livre</label><label><input type="checkbox" data-tick="${k}|c" ${st.c?'checked':''}>Cahier</label></div></div>`}).join('')}</div></div><div><h3>Grammar to master at ${L}</h3><p class="mut small">Tick a point when you can use it without thinking. Ask the tutor in the TEF centre about any of them.</p><div class="gl">${GRAMMAR[L].map((g,i)=>`<label><input type="checkbox" data-gram="${L}-${i}" ${S.gram[L+'-'+i]?'checked':''}><span>${esc(g)}</span></label>`).join('')}</div></div></div>`;
  }
 }
-function fillUnit(det){
- const i=+det.dataset.u,u=UNITS[i],k='A1-'+i,st=S.units[k]||{},b=det.querySelector('.ubody');
- if(b.dataset.done)return;b.dataset.done=1;
- b.innerHTML=`<p><b>Goals:</b> ${esc(u.goals)}</p>
- <div class="ticks"><label><input type="checkbox" data-tick="${k}|l" ${st.l?'checked':''}>Livre done</label><label><input type="checkbox" data-tick="${k}|c" ${st.c?'checked':''}>Cahier done</label><label><input type="checkbox" data-tick="${k}|deck" ${st.deck?'checked':''}>Words in my flashcards</label></div>
- <h3 style="margin-top:14px">${esc(u.g.h)}</h3>
- <div class="gram"><div><p>${esc(u.g.en)}</p>${u.g.ex.map(x=>`<div class="ex">${esc(x)} <button class="spk" data-say="${esc(x)}" aria-label="Listen">${SPK}</button></div>`).join('')}</div><div class="fa" lang="fa"><p>${faHtml(u.g.fa)}</p></div></div>
- <h3>Words</h3><div class="scroll"><table><thead><tr><th>Français</th><th></th><th>English</th><th class="fa">فارسی</th></tr></thead><tbody>${u.v.map(w=>`<tr><td><b>${esc(w[0])}</b>${PRON[w[0]]?`<div class="pr">${esc(PRON[w[0]])}</div>`:''}</td><td><button class="spk" data-say="${esc(w[0])}" aria-label="Listen">${SPK}</button></td><td>${esc(w[1])}</td><td class="fa" lang="fa">${faHtml(w[2])}</td></tr>`).join('')}</tbody></table></div>
- <h3 style="margin-top:16px">Quick quiz</h3><div class="quiz" data-u="${i}">${u.q.map((q,qi)=>`<div class="qz" data-qi="${qi}"><div>${qi+1}. ${esc(q[0])}</div><div class="opts">${shuffle(q[1].map((o,oi)=>[o,oi])).map(o=>`<button data-ans="${o[1]}">${esc(o[0])}</button>`).join('')}</div></div>`).join('')}</div>
- <div class="row" style="margin-top:14px"><label for="rn${i}" style="margin:0">Unit title in your book</label><input id="rn${i}" value="${esc(S.names[k]||u.t)}" style="flex:1 1 200px"><button data-rename="${k}" data-ri="rn${i}">Rename</button></div>`;
-}
+/* ---------- unit pages ---------- */
+const STEPS=[
+ ['l','Livre','Work through this unit in your Livre, in class or at home, and listen to its audio twice.','ov'],
+ ['w','Learn the words','Add the words to your flashcards and review them every day. Then do the word quiz.','wd'],
+ ['s','Say it out loud','Listen to the key phrases and the dialogue, and repeat every line out loud 3 times.','dl'],
+ ['c','Grammar + Cahier','Read the grammar here, do the grammar drill, then the Cahier exercises for this unit.','gr'],
+ ['test','Unit test','Score 80% or more in the unit test. This step ticks itself.','pr'],
+ ['k','Speak + write','Do the speaking and writing tasks and check them with Claude or ChatGPT.','tk']
+];
+const UTABS=[['ov','Steps'],['wd','Words'],['ph','Phrases'],['gr','Grammar'],['dl','Dialogue'],['pr','Practice'],['tk','Tasks']];
+const UT={};let PENDING=null;
+const stepDone=(st,key)=>key==='test'?(st.test||0)>=80:!!st[key];
+const unitDone=st=>STEPS.filter(s=>stepDone(st,s[0])).length;
+function uData(i){const u=UNITS[i],x=(window.A1X||[])[i]||{};return{u,x,words:u.v.map(w=>[w[0],w[1],w[2],PRON[w[0]]||'']).concat(x.w||[]),phrases:x.p||[]}}
+function headChips(k){const st=S.units[k]||{},n=unitDone(st);return `<span class="chip ${st.l?'ok':''}">Livre</span><span class="chip ${st.c?'ok':''}">Cahier</span><span class="chip ${(st.test||0)>=80?'ok':''}">Test${st.test!=null?' '+st.test+'%':''}</span><span class="chip ${n===6?'ok':''}">${n}/6 steps</span>`}
+function refreshHead(k){if(!k.startsWith('A1-'))return;const i=k.slice(3),d=document.querySelector(`details.unit[data-u="${i}"]`);if(!d)return;d.querySelector('summary .chips').innerHTML=headChips(k);const st=S.units[k]||{},n=unitDone(st);d.querySelectorAll(`[data-prog="${k}"]`).forEach(e=>e.textContent=n+'/6 done');const bar=d.querySelector('.upane .uprog i');if(bar)bar.style.width=n/6*100+'%';const tc=d.querySelector(`[data-tick="${k}|test"]`);if(tc)tc.checked=stepDone(st,'test')}
+function renderCur(){const box=$('curUnit');if(!box)return;const i=UNITS.findIndex((u,j)=>unitDone(S.units['A1-'+j]||{})<6);
+ if(i<0){box.innerHTML='<div class="alert good"><b>Édito A1 complete!</b> Move on to Édito A2 in the Édito tab.</div>';return}
+ const k='A1-'+i,st=S.units[k]||{},n=unitDone(st),stp=STEPS.find(s=>!stepDone(st,s[0]));
+ box.innerHTML=`<div class="cur"><div class="small mut">Your current unit · ${n}/6 steps done</div><div class="curt">Unité ${i} · ${esc(S.names[k]||UNITS[i].t)}</div><div class="uprog"><i style="width:${n/6*100}%"></i></div><p style="margin:8px 0 0"><b>Next step: ${esc(stp[1])}.</b> ${esc(stp[2])}</p><button class="red" data-act="openunit" data-u="${i}" data-tab="${stp[3]}" style="margin-top:12px">Open Unité ${i}</button></div>`}
+function gTable(g){const hd=g.th&&g.th.some(Boolean);return `<div class="scroll" style="margin:8px 0"><table class="gt">${hd?`<thead><tr>${g.th.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>`:''}<tbody>${g.t.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function uPane(i,tab){const {u,x,words,phrases}=uData(i),k='A1-'+i,st=S.units[k]||{};
+ if(tab==='ov'){const n=unitDone(st);return `<p class="mut">${esc(u.goals)}</p><h3>By the end of this unit you can</h3><ul class="can">${(x.can||[]).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
+  <h3 style="margin-top:18px">Your 6 steps <span class="small mut" data-prog="${k}">${n}/6 done</span></h3><div class="uprog"><i style="width:${n/6*100}%"></i></div>
+  ${STEPS.map(([key,title,desc,t2])=>`<div class="step"><input type="checkbox" ${key==='test'?'disabled':''} data-tick="${k}|${key}" ${stepDone(st,key)?'checked':''} aria-label="${esc(title)}"><div><b>${esc(title)}</b><span class="small mut">${esc(desc)}${key==='test'&&st.test!=null?' Your best: '+st.test+'%.':''}</span></div>${t2!=='ov'?`<button data-utab="${i}|${t2}">Open</button>`:'<span></span>'}</div>`).join('')}
+  <div class="row" style="margin-top:16px"><label for="rn${i}" style="margin:0">Unit title in your book</label><input id="rn${i}" value="${esc(S.names[k]||u.t)}" style="flex:1 1 200px"><button data-rename="${k}" data-ri="rn${i}">Rename</button></div>`}
+ if(tab==='wd')return `<div class="row" style="justify-content:space-between;margin-bottom:8px"><label class="tickl"><input type="checkbox" data-tick="${k}|deck" ${st.deck?'checked':''}> Add these ${words.length} words to my flashcards</label><button class="pri" data-exstart="${i}|wq">Start word quiz</button></div>
+  ${words.map(w=>wordRow(w)).join('')}`;
+ if(tab==='ph')return `<div class="row" style="margin-bottom:8px"><button class="pri" data-act="playphr" data-u="${i}">${SPK} Play all</button><button data-act="stopaudio">Stop</button><button data-exstart="${i}|lt">Listen & type</button></div>
+  <label class="tickl" style="margin:6px 0 10px"><input type="checkbox" data-tick="${k}|pdeck" ${st.pdeck?'checked':''}> Add these phrases to my flashcards</label>
+  <p class="mut small">Play a phrase, pause, and say it out loud. Copy the rhythm and the melody, not only the words. These phrases are ready-made answers for class and for the TEF speaking test.</p>
+  ${phrases.map(p=>`<div class="phr"><div><b lang="fr">${esc(p[0])}</b><div class="pr">${esc(p[3])}</div><div>${esc(p[1])}</div><div class="fa small" lang="fa">${faHtml(p[2])}</div></div><button class="spk" data-say="${esc(p[0])}" aria-label="Listen">${SPK}</button></div>`).join('')}`;
+ if(tab==='gr'){const gs=[u.g].concat(x.gx||[]);return `<div class="row" style="margin-bottom:8px"><button class="pri" data-exstart="${i}|gd">Start grammar drill</button><button data-exstart="${i}|bs">Build sentences</button></div>
+  ${gs.map((g,gi)=>`<h3 style="margin-top:16px">${gi+1}. ${esc(g.h)}</h3><div class="gram"><div><p>${esc(g.en)}</p>${g.t?gTable(g):''}${(g.ex||[]).map(e=>`<div class="ex">${esc(e)} <button class="spk" data-say="${esc(e)}" aria-label="Listen">${SPK}</button></div>`).join('')}</div><div class="fa" lang="fa"><p>${faHtml(g.fa)}</p></div></div>`).join('')}
+  ${(x.vb||[]).length?`<h3 style="margin-top:16px">Verbs to know by heart</h3><p class="mut small">Say each form out loud. The grammar drill will test you on them.</p><div class="scroll"><table class="gt"><thead><tr>${x.vb.map(v=>`<th>${esc(v[0])}</th>`).join('')}</tr></thead><tbody>${[0,1,2,3,4,5].map(r=>`<tr>${x.vb.map(v=>`<td>${esc(v[1][r])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}`}
+ if(tab==='dl'){if(!x.d)return '';return `<h3>${esc(x.d.t)}</h3><div class="row" style="margin-bottom:8px"><button class="pri" data-act="playdl" data-u="${i}">${SPK} Play dialogue</button><button data-act="stopaudio">Stop</button><label class="tickl"><input type="checkbox" data-act2="trtoggle"> Show English</label></div>
+  <p class="mut small">Shadowing: play one line, pause, and repeat it at the same speed. Go through the whole dialogue 3 times, then play one of the roles yourself.</p>
+  ${x.d.l.map(l=>`<div class="dl"><div class="who">${esc(l[0])}</div><div><span lang="fr">${esc(l[1])}</span><div class="tr">${esc(l[2])}</div></div><button class="spk" data-say="${esc(l[1])}" aria-label="Listen">${SPK}</button></div>`).join('')}`}
+ if(tab==='pr'){const b=st.best||{};const card=(m,t,d)=>`<div class="pcard"><b>${t}</b><span class="small mut">${d}</span><span class="small">${b[m]!=null?'Best: '+b[m]+'%':'Not done yet'}</span><button class="${m==='test'?'red':'pri'}" data-exstart="${i}|${m}">Start</button></div>`;
+  return `<p class="mut">Each set is new every time you start it. Work through them in order. After each set, tap “Practise my mistakes” until you get everything right. Pass the unit test with 80% to complete step 5.</p><div class="pcards">${card('wq','1. Word quiz','10 questions: meanings, French words, and words you hear.')}${card('lt','2. Listen & type','8 phrases and words. Listen, then write what you hear. This trains your ear for the TEF.')}${card('gd','3. Grammar drill','10 questions: fill the gap, conjugate the verbs, choose the right form.')}${card('bs','4. Build sentences','6 sentences. Put the words in the right order.')}${card('test','5. Unit test','20 mixed questions. Score 80% or more to complete the unit.')}</div>`}
+ if(tab==='tk'){const sp=x.sp||['',''],wr=x.wr||['',''];let dr='';try{dr=localStorage.getItem(LS+'-uw'+i)||''}catch(e){}
+  return `<h3>Speaking task</h3><div class="prompt">${esc(sp[0])}</div>
+  <div class="row"><button class="pri" data-act="uspeak" data-ai="chatgpt" data-u="${i}">Practise in ChatGPT</button><button class="pri" data-act="uspeak" data-ai="claude" data-u="${i}">Practise in Claude</button></div>
+  <p class="mut small">In ChatGPT, paste and send the prompt, then switch to voice mode and answer out loud. Or record yourself with your phone and compare with the model answer.</p><div id="usp${i}"></div>
+  <details class="card" style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">See a model answer</summary><p lang="fr" style="margin-top:8px">${esc(sp[1])}</p><button data-say="${esc(sp[1])}">${SPK} Listen</button></details>
+  <h3 style="margin-top:24px">Writing task</h3><div class="prompt">${esc(wr[0])}</div>
+  <textarea id="uw${i}" data-uw="${i}" lang="fr" spellcheck="false" style="min-height:150px" placeholder="Écrivez ici…">${esc(dr)}</textarea><div class="small mut" id="uwc${i}">${wordCount(dr)} words</div>
+  <div class="row" style="margin-top:8px"><button class="pri" data-act="uwrite" data-ai="claude" data-u="${i}">Check in Claude</button><button class="pri" data-act="uwrite" data-ai="chatgpt" data-u="${i}">Check in ChatGPT</button></div><div id="uwf${i}"></div>
+  <details class="card" style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">See a model answer (write yours first)</summary><p lang="fr" style="margin-top:8px">${esc(wr[1])}</p><button data-say="${esc(wr[1])}">${SPK} Listen</button></details>`}
+ return ''}
+function showUTab(i,tab){UT[i]=tab;const d=document.querySelector(`details.unit[data-u="${i}"]`);if(!d)return;if(!d.querySelector('.upane'))fillUnit(d);d.querySelectorAll('.utabs button').forEach(b=>b.classList.toggle('on',b.dataset.utab===i+'|'+tab));const p=d.querySelector('.upane');p.dataset.tab=tab;p.classList.remove('showtr');p.innerHTML=uPane(i,tab)}
+function fillUnit(det){const i=+det.dataset.u,b=det.querySelector('.ubody');if(b.dataset.done)return;b.dataset.done=1;
+ b.innerHTML=`<div class="utabs">${UTABS.map(([id,n])=>`<button data-utab="${i}|${id}">${n}</button>`).join('')}</div><div class="upane"></div>`;showUTab(i,UT[i]||'ov')}
+
+/* ---------- practice: question builders ---------- */
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const plainW=w=>!/[\/,…(]/.test(w[0]);
+function qWord(i,n){const {words}=srcData(i);const qs=[];pick(words,n).forEach((w,j)=>{const o=pick(words.filter(x=>x!==w),2),t=j%4;
+ if(t===0)qs.push({k:'mc',q:`What does « ${w[0]} » mean?`,say:w[0],opts:[w[1],o[0][1],o[1][1]],a:0,why:w[3]?'Sounds like: '+w[3]:''});
+ else if(t===1)qs.push({k:'mc',q:`How do you say “${w[1]}” in French?`,opts:[w[0],o[0][0],o[1][0]],a:0,why:w[3]?'Sounds like: '+w[3]:''});
+ else if(t===2)qs.push({k:'mc',q:'Listen. Which word do you hear?',listen:w[0],opts:[w[0],o[0][0],o[1][0]],a:0});
+ else{const pw=plainW(w)?w:(words.filter(plainW)[j%Math.max(1,words.filter(plainW).length)]||w);qs.push({k:'type',q:`Write in French: “${pw[1]}”`,a:[pw[0]],art:1,fa:pw[2],why:pw[3]?'Sounds like: '+pw[3]:''})}});return qs}
+function qListen(i,n){const {words,phrases}=srcData(i);const pool=phrases.map(p=>p[0]).filter(s=>!/[\/—]/.test(s)).concat(words.filter(plainW).map(w=>w[0].replace(/\s*\((m|f)\)/,'')));
+ return pick(pool,n).map(t=>({k:'type',q:'Listen and write what you hear',listen:t,a:[t],loose:1}))}
+function qGram(i,n){const {u,x}=uData(i);const qs=[];
+ (x.f||[]).forEach(f=>qs.push({k:'type',q:f[0],a:[f[1]]}));
+ (u.q||[]).concat(x.m||[]).forEach(m=>qs.push({k:'mc',q:m[0],opts:m[1],a:0}));
+ const conj=[];(x.vb||[]).forEach(v=>v[1].forEach(form=>{const m=form.match(/^(j’|je |tu |il\/elle |il |elle |nous |vous |ils\/elles |ils |elles )(.+)$/);if(m)conj.push({k:'type',q:`${m[1]}___ (${v[0]})`,a:[m[2]],why:'Full form: '+form})}));
+ const c=pick(conj,Math.min(conj.length,Math.ceil(n/3)));return shuffle(c.concat(pick(qs,n-c.length)))}
+function qOrder(i,n){const {x}=uData(i);const pool=(x.o||[]).concat(((x.d&&x.d.l)||[]).map(l=>l[1]).filter(s=>{const c=s.split(' ').length;return c>=4&&c<=9&&!/[…\/]/.test(s)}));
+ return pick(pool,n).map(s=>({k:'order',q:'Put the words in the right order',a:[s],tokens:s.split(' ')}))}
+function qTest(i){return shuffle([...qWord(i,6),...qListen(i,4),...qGram(i,6),...qOrder(i,4)])}
+
+/* ---------- practice: checking answers ---------- */
+const nrm=s=>String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
+const noPunct=s=>s.replace(/[.,!?;:«»"“”…—–]/g,' ').replace(/\s+/g,' ').trim();
+const noAcc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe');
+function judge(input,q){const inp=nrm(input);if(!inp)return 'empty';
+ const P=s=>(q.loose||q.k==='order')?noPunct(s):s.replace(/[.!?]+$/,'').trim();
+ const full=q.a.map(a=>nrm(a).replace(/\s*\((m|f)\)/g,'').replace(/…/g,'').trim());
+ const bare=q.art?full.map(c=>c.replace(/^(le |la |les |l'|un |une )/,'')):[];
+ if(full.some(c=>P(inp)===P(c)))return 'ok';
+ if(bare.some(c=>P(inp)===P(c)))return 'art';
+ const L=s=>noAcc(P(s)).replace(/[-']/g,' ').replace(/\s+/g,' ').trim();if(full.concat(bare).some(c=>L(inp)===L(c)))return 'acc';
+ return 'no'}
+
+/* ---------- practice: player ---------- */
+let EX=null;
+const EXT={wq:'Word quiz',lt:'Listen & type',gd:'Grammar drill',bs:'Build sentences',test:'Unit test'};
+function startEx(i,mode,list,retry){const qs=list||(mode==='wq'?qWord(i,10):mode==='lt'?qListen(i,8):mode==='gd'?qGram(i,10):mode==='bs'?qOrder(i,6):qTest(i));
+ if(!qs.length){toast('No questions for this unit yet');return}
+ EX={i,mode,qs,idx:0,ok:0,wrong:[],done:false,retry:!!retry};$('exTitle').textContent=exName(i)+' · '+EXT[mode]+(retry?' · mistakes':'');$('ex').hidden=false;document.body.style.overflow='hidden';renderEx()}
+function closeEx(){$('ex').hidden=true;document.body.style.overflow='';EX=null;try{speechSynthesis.cancel()}catch(e){}}
+function renderEx(){const q=EX.qs[EX.idx],b=$('exBody');EX.done=false;EX.built=[];
+ $('exProg').textContent=(EX.idx+1)+' / '+EX.qs.length;$('exBar').style.width=(EX.idx/EX.qs.length*100)+'%';
+ let h=`<div class="exq">${esc(q.q)}</div>`;
+ if(q.listen)h+=`<div class="bigplay"><button class="pri" data-act="exsay" data-rate="0.9">${SPK} Play</button><button data-act="exsay" data-rate="0.65">Play slowly</button></div>`;
+ else if(q.say)h+=`<div class="bigplay"><button data-act="exsay" data-rate="0.9">${SPK} Listen</button></div>`;
+ if(q.k==='mc'){EX.order=shuffle(q.opts.map((o,j)=>j));h+=`<div class="exopts">${EX.order.map(j=>`<button data-exopt="${j}">${esc(q.opts[j])}</button>`).join('')}</div>`}
+ else if(q.k==='type')h+=`<input id="exIn" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type your answer"><div class="acc">${['é','è','ê','à','â','ç','ù','û','ô','î','ë','œ','’'].map(c=>`<button data-acc="${c}" aria-label="Insert ${c}">${c}</button>`).join('')}</div><button class="pri" data-act="excheck" style="width:100%">Check</button>`;
+ else h+=`<div class="built" id="exBuilt"></div><div class="bank" id="exBank"></div><button class="pri" data-act="excheck" style="width:100%;margin-top:12px">Check</button>`;
+ b.innerHTML=h+'<div id="exFb"></div>';$('ex').scrollTop=0;
+ if(q.k==='order'){EX.toks=shuffle(q.tokens.map((t,j)=>j));renderOrder()}
+ if(q.k==='type')setTimeout(()=>{const inp=$('exIn');if(inp)inp.focus()},60);
+ if(q.listen)speak(q.listen,0.9)}
+function renderOrder(){const q=EX.qs[EX.idx];$('exBuilt').innerHTML=EX.built.length?EX.built.map((j,n)=>`<button data-unbuild="${n}">${esc(q.tokens[j])}</button>`).join(''):'<span class="mut small">Tap the words below in the right order. Tap a word here to remove it.</span>';$('exBank').innerHTML=EX.toks.filter(j=>!EX.built.includes(j)).map(j=>`<button data-build="${j}">${esc(q.tokens[j])}</button>`).join('')}
+function exCheck(choice){if(!EX||EX.done)return;const q=EX.qs[EX.idx];let res;
+ if(q.k==='mc'){if(choice==null)return;res=choice===q.a?'ok':'no';document.querySelectorAll('[data-exopt]').forEach(bt=>{const j=+bt.dataset.exopt;if(j===q.a)bt.classList.add('right');else if(j===choice)bt.classList.add('wrong');bt.disabled=true})}
+ else if(q.k==='type'){res=judge($('exIn').value,q);if(res==='empty'){toast('Type an answer first');return}$('exIn').readOnly=true}
+ else{if(!EX.built.length){toast('Tap the words first');return}if(EX.built.length<q.tokens.length){toast('Use all the words');return}res=judge(EX.built.map(j=>q.tokens[j]).join(' '),q)}
+ EX.done=true;const good=res!=='no';if(good)EX.ok++;else EX.wrong.push(q);
+ const ans=q.k==='mc'?q.opts[q.a]:q.a[0];EX.ans=q.k==='mc'?(q.listen||q.say||''):ans;
+ const note={ok:'Correct!',art:'Correct, but learn it with its article: '+ans,acc:'Almost! Check the spelling and accents: '+ans,no:'Not quite. The answer is: '+ans}[res];
+ const last=EX.idx===EX.qs.length-1;
+ $('exFb').innerHTML=`<div class="fbk ${good?'ok':'no'}"><b>${esc(note)}</b>${q.why?`<div class="small">${esc(q.why)}</div>`:''}${q.fa&&!good?`<div class="small fa" lang="fa">${faHtml(q.fa)}</div>`:''}<div class="row" style="margin-top:10px">${q.k!=='mc'||q.listen||q.say?`<button data-act="exsayans">${SPK} Hear it</button>`:''}<button class="pri" data-act="exnext">${last?'See my score':'Next'}</button></div></div>`;
+ if(q.k==='order')$('exBank').innerHTML='';
+ setTimeout(()=>{const nb=document.querySelector('[data-act=exnext]');if(nb)nb.focus()},40)}
+function exNext(){if(!EX)return;if(EX.idx<EX.qs.length-1){EX.idx++;renderEx();return}exEnd()}
+function exEnd(){if(typeof EX.i==='string')return exEndVoc();const k='A1-'+EX.i,pct=Math.round(EX.ok/EX.qs.length*100),st=Object.assign({},S.units[k]);st.best=Object.assign({},st.best);
+ if(!EX.retry){st.best[EX.mode]=Math.max(st.best[EX.mode]||0,pct);if(EX.mode==='test')st.test=Math.max(st.test||0,pct)}
+ S.units[k]=st;save();refreshHead(k);$('exBar').style.width='100%';$('exProg').textContent='';
+ const msg=pct>=90?'Excellent!':pct>=80?'Very good. This part of the unit is solid.':pct>=60?'Good start. Practise your mistakes, then try a new set.':'Keep going: review the unit, practise your mistakes, then try again.';
+ $('exBody').innerHTML=`<div class="exq">${pct}% · ${EX.ok} / ${EX.qs.length} correct</div><p>${msg}${EX.mode==='test'&&!EX.retry&&pct>=80?' The “Unit test” step is now ticked.':''}${EX.retry?' (Mistake practice doesn’t change your best score.)':''}</p>${EX.wrong.length?`<h3>Your mistakes</h3>${EX.wrong.map(q=>`<div class="corr"><div>${esc(q.q)}${q.listen?' <span class="mut">(audio)</span>':''}</div><div><ins>${esc(q.k==='mc'?q.opts[q.a]:q.a[0])}</ins></div></div>`).join('')}`:''}<div class="row" style="margin-top:16px">${EX.wrong.length?'<button class="pri" data-act="exretry">Practise my mistakes</button>':''}<button data-act="exagain">New set</button><button data-act="exclose">Close</button></div>`;
+ const pane=document.querySelector(`details.unit[data-u="${EX.i}"] .upane`);if(pane&&(pane.dataset.tab==='pr'||pane.dataset.tab==='ov'))showUTab(EX.i,pane.dataset.tab);renderCur()}
+
+const wordRow=(w,id)=>`<div class="phr"><div><b lang="fr">${esc(w[0])}</b>${w[3]?`<div class="pr">${esc(w[3])}</div>`:''}<div>${esc(w[1])}</div>${w[2]?`<div class="fa small" lang="fa">${faHtml(w[2])}</div>`:''}</div><div class="row" style="gap:4px;align-items:flex-start"><button class="spk" data-say="${esc(w[0])}" aria-label="Listen">${SPK}</button>${id?`<button class="del" data-delcard="${esc(id)}">Delete</button>`:''}</div></div>`;
+/* ---------- vocab book ---------- */
+const VS=()=>{if(!S.voc)S.voc={};return S.voc};
+function vocData(n){const c=(window.VOC||[])[n]||{t:'',en:'',w:[]};const mine=CUSTOM.filter(w=>w.ch===n);return{c,mine,words:c.w.concat(mine.map(w=>[w.fr,w.en,w.fa||'',w.pr||'']))}}
+function srcData(s){if(typeof s==='string'&&s[0]==='v'){const d=vocData(+s.slice(1));return{u:{},x:{},words:d.words,phrases:[]}}return uData(s)}
+const exName=i=>typeof i==='string'?'Vocab chapter '+(+i.slice(1)+1):'Unité '+i;
+function vocChips(n){const st=VS()[n]||{},b=st.best||{};return `<span class="chip ${st.book?'ok':''}">Book</span><span class="chip ${(b.wq||0)>=80?'ok':''}">Quiz${b.wq!=null?' '+b.wq+'%':''}</span>${st.deck?'<span class="chip ok">In cards</span>':''}`}
+function vocSummary(){const V=window.VOC||[],v=VS();const d=V.filter((c,n)=>(v[n]||{}).book).length,m=CUSTOM.filter(w=>w.ch!=null).length;return d+' of '+V.length+' chapters done · '+m+' words added from your book'}
+function renderVocab(){const V=window.VOC||[];$('vocHead').textContent=vocSummary();$('vocBody').innerHTML=V.map((c,n)=>`<details class="unit vchap" data-v="${n}"><summary><span class="un">${n+1}</span><span><span class="ut">${esc(c.t)}</span><br><span class="ue">${esc(c.en)}</span></span><span class="chips">${vocChips(n)}</span></summary><div class="ubody"></div></details>`).join('')}
+function fillVoc(det,force){const n=+det.dataset.v,b=det.querySelector('.ubody');if(b.dataset.done&&!force)return;b.dataset.done=1;const {c,mine}=vocData(n),st=VS()[n]||{};
+ const row=wordRow;
+ b.innerHTML=`<div class="ticks"><label><input type="checkbox" data-vtick="${n}|book" ${st.book?'checked':''}> Chapter done in my book</label><label><input type="checkbox" data-vtick="${n}|deck" ${st.deck?'checked':''}> Starter words in my flashcards</label></div>
+ <div class="row" style="margin:4px 0 12px"><button class="pri" data-exstart="v${n}|wq">Word quiz</button><button data-exstart="v${n}|lt">Listen & type</button><button data-act="playvoc" data-v="${n}">${SPK} Play all</button><button data-act="stopaudio">Stop</button></div>
+ <h3>Starter words</h3>${c.w.map(w=>row(w)).join('')}
+ <h3 style="margin-top:18px">Words from your book${mine.length?' ('+mine.length+')':''}</h3>
+ ${mine.length?mine.map(w=>row([w.fr,w.en,w.fa,w.pr],w.id)).join(''):'<p class="mut small">None yet. Add the new words from this chapter of your book. They join the quizzes above and your flashcards.</p>'}
+ <div class="card" style="margin-top:10px"><div class="row"><input id="vf${n}" lang="fr" autocapitalize="off" placeholder="French, with le / la" style="flex:2 1 170px"><input id="ve${n}" placeholder="English" style="flex:2 1 140px"></div><div class="row" style="margin-top:8px"><input id="vfa${n}" class="fa" placeholder="فارسی (اختیاری)" style="flex:1 1 140px"><input id="vpr${n}" placeholder="Sounds like (optional)" style="flex:1 1 140px"><button class="pri" data-vadd="${n}">Add word</button></div></div>`}
+function vocAdd(n){const fr=$('vf'+n).value.trim(),en=$('ve'+n).value.trim();if(!fr||!en){toast('Fill in the French and the English');return}
+ const c={id:'c'+uid(),fr,en,fa:$('vfa'+n).value.trim(),pr:$('vpr'+n).value.trim(),ch:n};CUSTOM.push(c);putItem('cards',c);
+ const det=document.querySelector(`details.vchap[data-v="${n}"]`);if(det)fillVoc(det,true);$('vocHead').textContent=vocSummary();toast('Word added');const f=$('vf'+n);if(f)f.focus()}
+function exEndVoc(){const n=+EX.i.slice(1),pct=Math.round(EX.ok/EX.qs.length*100),v=VS(),st=Object.assign({},v[n]);st.best=Object.assign({},st.best);if(!EX.retry)st.best[EX.mode]=Math.max(st.best[EX.mode]||0,pct);v[n]=st;save();
+ const hd=document.querySelector(`details.vchap[data-v="${n}"] summary .chips`);if(hd)hd.innerHTML=vocChips(n);$('exBar').style.width='100%';$('exProg').textContent='';
+ $('exBody').innerHTML=`<div class="exq">${pct}% · ${EX.ok} / ${EX.qs.length} correct</div><p>${pct>=80?'Very good!':'Practise your mistakes, then try a new set.'}${EX.retry?' (Mistake practice doesn’t change your best score.)':''}</p>${EX.wrong.length?`<h3>Your mistakes</h3>${EX.wrong.map(q=>`<div class="corr"><div>${esc(q.q)}${q.listen?' <span class="mut">(audio)</span>':''}</div><div><ins>${esc(q.k==='mc'?q.opts[q.a]:q.a[0])}</ins></div></div>`).join('')}`:''}<div class="row" style="margin-top:16px">${EX.wrong.length?'<button class="pri" data-act="exretry">Practise my mistakes</button>':''}<button data-act="exagain">New set</button><button data-act="exclose">Close</button></div>`}
 
 /* ---------- render: cards ---------- */
 function renderCards(){
@@ -694,9 +873,9 @@ function renderLog(){
 }
 
 /* ---------- router ---------- */
-const VIEWS=['today','plan','edito','cards','tef','log'];
+const VIEWS=['today','edito','vocab','cards','tef','log'];
 function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='today';VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
- if(v==='today')renderToday();if(v==='plan')renderPlan();if(v==='edito')renderEdito();if(v==='cards'){renderCards();renderMyWords()}if(v==='tef')renderTef();if(v==='log')renderLog()}
+ if(v==='today')renderToday();if(v==='vocab')renderVocab();if(v==='edito'){renderEdito();if(PENDING){const p=PENDING;PENDING=null;const d=document.querySelector(`details.unit[data-u="${p.i}"]`);if(d){UT[p.i]=p.tab;d.open=true;fillUnit(d);showUTab(p.i,p.tab);setTimeout(()=>d.scrollIntoView({block:'start'}),80)}}}if(v==='cards'){renderCards();renderMyWords()}if(v==='tef')renderTef();if(v==='log')renderLog()}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 function renderAll(){route()}
 
@@ -705,6 +884,24 @@ let lex=null;
 const LEVEL=()=>{const w=weekNo();return phaseOf(w).id==='TEF'?'B2–C1':phaseOf(w).id};
 const AI_URL={claude:'https://claude.ai/new',chatgpt:'https://chatgpt.com/'},AI_NAME={claude:'Claude',chatgpt:'ChatGPT'};
 function copySync(t){let ok=false;try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');ta.remove()}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}return ok||!!navigator.clipboard}
+function unitWrite(i,ai){const t=($('uw'+i)?.value||'').trim();if(wordCount(t)<8){toast('Write a few sentences first');return}const u=UNITS[i],x=window.A1X[i];
+ copyText(`You are a kind but precise French teacher. ${ME()}
+This is a writing task from my Édito A1 course, unit ${i} (${u.en}).
+The task: """${x.wr[0]}"""
+Correct my text for an A1 learner, in this order:
+1. A score out of 10 and one sentence of encouragement.
+2. Every mistake: original → corrected, with a short rule in English and the same rule in Persian (Persian script).
+3. My text rewritten correctly, keeping my ideas and my level.
+4. Two extra sentences I could add to make it richer, with English translations.
+
+My text:
+"""${t}"""`,$('uwf'+i),ai)}
+function unitSpeak(i,ai){const u=UNITS[i],x=window.A1X[i];
+ copyText(`Be my French speaking partner. I am a Persian speaker (English is my second language), a beginner learning French with the Édito A1 book, unit ${i} (${u.en}).
+The task: """${x.sp[0]}"""
+Rules: speak simple, slow French at A1 level. First ask me to do the task. Then ask me 3 or 4 follow-up questions on the same topic, one at a time, and wait for my answer each time. Don't correct me during the conversation.
+After my last answer, give feedback in English: what I did well, my main mistakes with corrections, and 3 useful phrases for this topic with Persian translations (Persian script).
+Start now with your first question.`,$('usp'+i),ai)}
 function copyText(t,box,ai){const ok=copySync(t);
  if(box){box.textContent='';const d=el('details','card');d.style.marginTop='12px';if(!ok)d.open=true;d.appendChild(el('summary',null,ok?'If pasting doesn’t work, copy the prompt from here':'Copy this prompt'));const ta=el('textarea');ta.readOnly=true;ta.value=t;ta.style.minHeight='180px';ta.style.marginTop='8px';d.appendChild(ta);box.appendChild(d)}
  if(ai&&AI_URL[ai]){toast('Copied. In '+AI_NAME[ai]+', paste and send');const w=window.open(AI_URL[ai],'_blank','noopener');if(!w){const a=document.createElement('a');a.href=AI_URL[ai];a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}}
@@ -767,6 +964,13 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button,[data-todo]');if(!t)return;
  const a=t.dataset.act;
  if(t.dataset.say){speak(t.dataset.say);return}
+ if(t.dataset.utab){const [ui,tab]=t.dataset.utab.split('|');showUTab(+ui,tab);return}
+ if(t.dataset.exstart){const [ui,mode]=t.dataset.exstart.split('|');startEx(/^v/.test(ui)?ui:+ui,mode);return}
+ if(t.dataset.vadd!=null){vocAdd(+t.dataset.vadd);return}
+ if(t.dataset.exopt!=null){exCheck(+t.dataset.exopt);return}
+ if(t.dataset.acc){const inp=$('exIn');if(inp&&!inp.readOnly){const s=inp.selectionStart??inp.value.length,e2=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+t.dataset.acc+inp.value.slice(e2);inp.focus();inp.setSelectionRange(s+1,s+1)}return}
+ if(t.dataset.build!=null){if(!EX.done){EX.built.push(+t.dataset.build);renderOrder()}return}
+ if(t.dataset.unbuild!=null){if(!EX.done){EX.built.splice(+t.dataset.unbuild,1);renderOrder()}return}
  if(t.dataset.play){speak(lex?.text||'',+t.dataset.play);return}
  if(t.dataset.lvl){S.level=t.dataset.lvl;save();renderEdito();return}
  if(t.dataset.grade!=null){grade(cur.id,+t.dataset.grade);if(+t.dataset.grade===0)session.push(cur);cur=session.shift()||null;shown=false;renderCards();return}
@@ -774,7 +978,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.lans!=null){const qz=t.closest('.qz');if(qz.dataset.done)return;qz.dataset.done=1;const q=lex.questions[+qz.dataset.lq];const ok=+t.dataset.lans===+q.answer;t.classList.add(ok?'right':'wrong');qz.querySelectorAll('[data-lans]')[+q.answer]?.classList.add('right');if(q.explain_en)qz.appendChild(el('div','small mut',q.explain_en));return}
  if(t.dataset.addv!=null){const v=lex.vocab[+t.dataset.addv];const c={id:'c'+uid(),fr:v.fr,en:v.en,fa:v.fa||''};CUSTOM.push(c);putItem('cards',c);t.textContent='Added';t.disabled=true;return}
  if(t.dataset.rename){const v=$(t.dataset.ri).value.trim();if(v){S.names[t.dataset.rename]=v;save();const d=t.closest('details');d.querySelector('.ut').textContent=v;toast('Renamed')}return}
- if(t.dataset.delcard){CUSTOM=CUSTOM.filter(c=>c.id!==t.dataset.delcard);delete SRS[t.dataset.delcard];delItem('cards',t.dataset.delcard);saveSrs();renderMyWords();renderCards();return}
+ if(t.dataset.delcard){CUSTOM=CUSTOM.filter(c=>c.id!==t.dataset.delcard);delete SRS[t.dataset.delcard];delItem('cards',t.dataset.delcard);saveSrs();renderMyWords();renderCards();const vc=t.closest('details.vchap');if(vc){fillVoc(vc,true);$('vocHead').textContent=vocSummary()}return}
  if(t.dataset.dellog){LOG=LOG.filter(x=>x.id!==t.dataset.dellog);delItem('log',t.dataset.dellog);renderLog();return}
  if(t.dataset.delmock){MOCKS=MOCKS.filter(x=>x.id!==t.dataset.delmock);delItem('mocks',t.dataset.delmock);renderLog();return}
  if(t.dataset.st){document.querySelectorAll('#stabs button').forEach(b=>b.classList.toggle('on',b===t));document.querySelectorAll('.studio').forEach(s=>s.classList.toggle('on',s.id==='st-'+t.dataset.st));return}
@@ -798,19 +1002,36 @@ document.addEventListener('click',e=>{
   case 'lplay':speak($('lText').value.trim()||'Collez d’abord un texte en français.',+t.dataset.rate);break;
   case 'lgen':genListen(t.dataset.ai);break;
   case 'stopaudio':try{speechSynthesis.cancel()}catch(x){}break;
+  case 'exclose':closeEx();break;
+  case 'excheck':exCheck();break;
+  case 'exnext':exNext();break;
+  case 'exretry':startEx(EX.i,EX.mode,shuffle(EX.wrong.slice()),true);break;
+  case 'exagain':startEx(EX.i,EX.mode);break;
+  case 'exsay':{const q=EX.qs[EX.idx];speak(q.listen||q.say,+t.dataset.rate);break}
+  case 'exsayans':speak(EX.ans);break;
+  case 'playvoc':speakList(((window.VOC||[])[+t.dataset.v]?.w||[]).map(w=>[w[0]]),0.85);break;
+  case 'playphr':speakList(((window.A1X||[])[+t.dataset.u]?.p||[]).map(p=>[p[0]]),0.85);break;
+  case 'playdl':{const d=(window.A1X||[])[+t.dataset.u]?.d;if(d){const who=[...new Set(d.l.map(l=>l[0]))];speakList(d.l.map(l=>[l[1],who.indexOf(l[0])]),0.9)}break}
+  case 'openunit':PENDING={i:+t.dataset.u,tab:t.dataset.tab};S.level='A1';if(location.hash==='#edito')route();else location.hash='#edito';break;
+  case 'uwrite':unitWrite(+t.dataset.u,t.dataset.ai);break;
+  case 'uspeak':unitSpeak(+t.dataset.u,t.dataset.ai);break;
   case 'ask':askTutor(t.dataset.ai);break;
  }
 });
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.todo!=null){const k=today(),arr=new Set(S.daily[k]||[]);t.checked?arr.add(+t.dataset.todo):arr.delete(+t.dataset.todo);S.daily[k]=[...arr];const cut=ymd(addDays(new Date(),-60));for(const d in S.daily)if(d<cut)delete S.daily[d];save();return}
- if(t.dataset.tick){const [k,f]=t.dataset.tick.split('|');S.units[k]=Object.assign({},S.units[k],{[f]:t.checked?1:0});save();const d=t.closest('details.unit');if(d){const ch=d.querySelector('summary .chips');ch.children[0].classList.toggle('ok',!!S.units[k].l);ch.children[1].classList.toggle('ok',!!S.units[k].c);const dk=ch.querySelector('.chip:nth-child(4)');if(S.units[k].deck&&!dk)ch.appendChild(el('span','chip ok','In deck'));if(!S.units[k].deck&&dk)dk.remove()}if(f==='deck'&&t.checked)toast('Words added to your flashcards');return}
+ if(t.dataset.tick){const [k,f]=t.dataset.tick.split('|');S.units[k]=Object.assign({},S.units[k],{[f]:t.checked?1:0});save();refreshHead(k);if((f==='deck'||f==='pdeck')&&t.checked)toast('Added to your flashcards');return}
+ if(t.dataset.vtick){const [n,f]=t.dataset.vtick.split('|');VS()[+n]=Object.assign({},VS()[+n],{[f]:t.checked?1:0});save();const hd=document.querySelector(`details.vchap[data-v="${n}"] summary .chips`);if(hd)hd.innerHTML=vocChips(+n);$('vocHead').textContent=vocSummary();if(f==='deck'&&t.checked)toast('Added to your flashcards');return}
+ if(t.dataset.act2==='trtoggle'){t.closest('.upane').classList.toggle('showtr',t.checked);return}
  if(t.dataset.gram){S.gram[t.dataset.gram]=t.checked?1:0;save();return}
  if(t.dataset.lvlcount){S.settings.counts[t.dataset.lvlcount]=Math.max(1,Math.min(20,+t.value||12));save();renderEdito();return}
  if(t.id==='wSec'){showWPrompt();$('wFb').textContent='';return}
  if(t.id==='sSec'){showSPrompt();sReset();$('sFb').textContent='';return}
  if(t.id==='rev'){if(cur){shown=false;renderCards()}return}
 });
-document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('unit')&&d.open)fillUnit(d)},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.open)return;if(d.classList.contains('vchap'))fillVoc(d);else if(d.classList.contains('unit'))fillUnit(d)},true);
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.uw!=null){try{localStorage.setItem(LS+'-uw'+t.dataset.uw,t.value)}catch(x){}const c=$('uwc'+t.dataset.uw);if(c)c.textContent=wordCount(t.value)+' words'}});
+document.addEventListener('keydown',e=>{if(!EX||$('ex').hidden)return;if(e.key==='Escape'){closeEx();return}if(e.key==='Enter'){const q=EX.qs[EX.idx];if(EX.done){e.preventDefault();exNext()}else if(q&&q.k==='type'&&document.activeElement&&document.activeElement.id==='exIn'){e.preventDefault();exCheck()}}});
 $('wText').addEventListener('input',()=>{updWC();try{localStorage.setItem(LS+'-draft',$('wText').value)}catch(x){}});
 document.addEventListener('keydown',e=>{if(!$('v-cards').classList.contains('on')||!cur||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key===' '&&!shown){e.preventDefault();shown=true;renderCards()}else if(shown&&['1','2','3','4'].includes(e.key)){document.querySelector(`[data-grade="${+e.key-1}"]`)?.click()}});
 
