@@ -159,6 +159,8 @@ nav a.on{background:var(--bg);color:var(--ink);opacity:1}
 .lvls{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 20px}
 .lvls button.on{background:var(--blue);color:#fff}
 details.unit{border-bottom:1px solid var(--line)}
+.pr{font-size:14px;color:var(--mut);font-style:italic;font-weight:400}
+.legend{background:var(--card);border-radius:12px;padding:12px 16px;margin:10px 0 16px}.legend summary{cursor:pointer;font-weight:600}
 details.unit>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 4px}
 details.unit>summary::-webkit-details-marker{display:none}
 .un{font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--blue2);text-align:center}
@@ -191,6 +193,19 @@ td.fa{font-size:16px}
 <section class="view" id="v-edito"><div class="wrap">
   <h2>Édito, unit by unit</h2>
   <p class="mut">Tick the Livre and the Cahier for each unit as you finish them in class or at home. The grammar notes, word lists and quizzes here are original practice written to go with each unit's topic. They don't replace the book. If your edition's unit titles are different, rename them. Your ticks stay with the unit number.</p>
+  <details class="legend"><summary>How to read the “sounds like” spelling</summary><div class="gram" style="margin-top:8px"><div><ul style="margin:0;padding-left:18px">
+<li><b>ahn, ohn, an, uhn</b>: nasal vowels. Say the vowel through your nose and don't pronounce the n: <i>blanc</i> = blahn, <i>bon</i> = bohn, <i>vin</i> = van</li>
+<li><b>ew</b>: say “ee” with your lips rounded as if to whistle (<i>rue</i> = rew)</li>
+<li><b>uh</b>: a short relaxed “uh”, lips slightly rounded (<i>le</i>, <i>deux</i>)</li>
+<li><b>zh</b>: like the s in “pleasure”</li>
+<li><b>r</b>: from the back of the throat, close to the Persian غ</li>
+<li><b>ay / eh</b>: “ay” as in “day” but shorter; “eh” as in “bed”</li>
+<li>Stress is light and falls on the last syllable</li></ul></div>
+<div class="fa" lang="fa"><ul style="margin:0;padding-right:18px">
+<li><b>zh</b> همان «ژ» فارسی است؛ مثلاً <bdi dir="ltr">bonjour</bdi> تقریباً «بُن‌ژور» خوانده می‌شود</li>
+<li><b>r</b> فرانسوی تقریباً مثل «غ» فارسی از ته گلو تلفظ می‌شود</li>
+<li><b>ahn / ohn / an</b> صدای تودماغی است؛ حرف «ن» را کامل نگویید</li>
+<li><b>ew</b> را با لب‌های گرد و جمع‌شده بگویید، مثل «ای» با لب غنچه</li></ul></div></div><p class="mut small">This spelling is only a guide. Always tap the speaker button and copy the real sound.</p></details>
   <div class="lvls" id="lvls"></div>
   <div id="editoBody"></div>
 </div></section>
@@ -199,7 +214,7 @@ td.fa{font-size:16px}
 .fc{background:var(--band);color:#fff;border-radius:20px;padding:34px 24px;text-align:center;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .fc .front{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,6vw,46px);line-height:1.15}
 .fc .back{font-size:20px}
-.fc .back .fa{text-align:center;font-size:22px}
+.fc .fa{text-align:center;font-size:22px}.grades button.pri small{color:rgba(255,255,255,.85)}
 .fc .spk{color:#fff}
 .grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .grades button small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
@@ -222,6 +237,7 @@ td.fa{font-size:16px}
       <div class="card">
         <div><label for="cFr">French (with le/la/l')</label><input id="cFr" placeholder="la boulangerie"></div>
         <div style="margin-top:8px"><label for="cEn">English</label><input id="cEn" placeholder="bakery"></div>
+        <div style="margin-top:8px"><label for="cPr">Sounds like (optional)</label><input id="cPr" placeholder="la boo-lahn-zhuh-ree"></div>
         <div style="margin-top:8px"><label for="cFa">Persian (optional)</label><input id="cFa" class="fa" placeholder="نانوایی"></div>
         <div class="row" style="margin-top:12px"><button class="pri" data-act="addcard">Add card</button><span class="mut small">New cards come up in today's reviews.</span></div>
       </div>
@@ -282,7 +298,7 @@ td.fa{font-size:16px}
   </div>
 
   <h3 style="margin-top:30px">Practice tasks</h3>
-  <p class="mut">This phone version has no built-in AI. Each tool makes a ready-to-paste prompt for whatever AI chat you use (ChatGPT, Claude, Gemini…). Paste it there to get examiner-style feedback. The timers, prompts and audio all work offline.</p>
+  <p class="mut">Tap <b>Claude</b> or <b>ChatGPT</b>: the app copies the full examiner prompt and opens the AI for you. Paste (long-press → Paste) and send. The timers, prompts and audio work offline. The AI needs internet.</p>
   <div class="tabs" id="stabs">
     <button data-st="write" class="on">Writing (EE)</button><button data-st="speak">Speaking (EO)</button><button data-st="listen">Listening + reading</button><button data-st="ask">Ask an AI tutor</button>
   </div>
@@ -298,7 +314,7 @@ td.fa{font-size:16px}
       <div><span class="wc" id="wCount">0 words</span></div>
     </div>
     <textarea id="wText" lang="fr" spellcheck="false" placeholder="Écrivez votre texte ici…" style="margin-top:10px"></textarea>
-    <div class="row" style="margin-top:10px"><button class="pri" data-act="wfeedback">Copy feedback prompt</button><span class="mut small">Paste it into your AI chat. You'll get an estimated NCLC level, corrections in English and Persian, and an upgraded version of your text.</span></div>
+    <div class="row" style="margin-top:10px"><button class="pri" data-act="wfeedback" data-ai="claude">Check in Claude</button><button class="pri" data-act="wfeedback" data-ai="chatgpt">Check in ChatGPT</button><span class="mut small">You'll get an estimated NCLC level, corrections in English and Persian, and an upgraded version of your text.</span></div>
     <div id="wFb"></div>
   </div>
 
@@ -310,8 +326,8 @@ td.fa{font-size:16px}
     <div class="prompt" id="sPrompt"></div>
     <p class="mut small" id="sHint"></p>
     <div class="row"><span class="timer" id="sTimer">5:00</span><button data-act="stimer" id="sTimerBtn">Start timer</button></div>
-    <p style="margin-top:12px"><b>Two ways to practise:</b> copy the role-play prompt into an AI app that has a voice mode and talk to it out loud. Or answer out loud while the timer runs and record yourself with your phone's voice recorder, then listen back. Type «FIN» or say «fin» in the AI chat to get your evaluation.</p>
-    <button class="pri" data-act="scopy">Copy role-play prompt</button>
+    <p style="margin-top:12px"><b>Best practice:</b> tap ChatGPT, paste and send the prompt, then switch to <b>voice mode</b> and talk out loud. That's the closest thing to the real exam. Say «fin» (or type FIN) to get your evaluation.</p>
+    <div class="row"><button class="pri" data-act="scopy" data-ai="claude">Role-play in Claude</button><button class="pri" data-act="scopy" data-ai="chatgpt">Role-play in ChatGPT</button></div>
     <div id="sFb"></div>
   </div>
 
@@ -320,7 +336,7 @@ td.fa{font-size:16px}
       <div style="flex:1 1 120px"><label for="lMode">Skill</label><select id="lMode"><option value="listen">Listening</option><option value="read">Reading</option></select></div>
       <div style="flex:1 1 120px"><label for="lLvl">Level</label><select id="lLvl"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select></div>
       <div style="flex:2 1 200px"><label for="lType">Document</label><select id="lType"><option>a voicemail or short announcement</option><option>a radio news item</option><option>an interview extract</option><option>a classified ad or notice</option><option>an opinion article</option><option>a formal email or letter</option></select></div>
-      <div style="flex:0 0 auto;align-self:flex-end"><button class="pri" data-act="lgen">Copy exercise prompt</button></div>
+      <div class="row" style="flex:1 1 100%"><button class="pri" data-act="lgen" data-ai="claude">Make in Claude</button><button class="pri" data-act="lgen" data-ai="chatgpt">Make in ChatGPT</button></div>
     </div>
     <div id="lBox"></div>
     <h3 style="margin-top:22px">Hear any French text</h3>
@@ -332,7 +348,7 @@ td.fa{font-size:16px}
   <div class="studio" id="st-ask">
     <label for="aQ">Ask anything: grammar, a sentence from Édito, the difference between two words…</label>
     <textarea id="aQ" style="min-height:110px" placeholder="e.g. When do I use « en » and when « y »? / Why is it « je suis allé » but « j'ai mangé »?"></textarea>
-    <div class="row" style="margin-top:10px"><button class="pri" data-act="ask">Copy question prompt</button><span class="mut small">The prompt asks for an answer in English with a Persian summary, pitched at your current level.</span></div>
+    <div class="row" style="margin-top:10px"><button class="pri" data-act="ask" data-ai="claude">Ask Claude</button><button class="pri" data-act="ask" data-ai="chatgpt">Ask ChatGPT</button><span class="mut small">The prompt asks for an answer in English with a Persian summary, pitched at your current level.</span></div>
     <div id="aAns"></div>
   </div>
 </div></section>
@@ -497,6 +513,7 @@ const UNITS=[
  v:[['c’était…','it was…','… بود'],['génial','great','عالی'],['nul / nulle','rubbish, terrible','افتضاح'],['intéressant','interesting','جالب'],['ennuyeux / ennuyeuse','boring','خسته‌کننده'],['le souvenir','memory; souvenir','خاطره؛ سوغاتی'],['la fête','party','جشن، مهمانی'],['le spectacle','show','نمایش'],['quand j’étais petit(e)','when I was little','وقتی بچه بودم'],['d’habitude','usually','معمولاً'],['à mon avis','in my opinion','به نظر من'],['je pense que…','I think that…','فکر می‌کنم که …'],['raconter','to tell (a story)','تعریف کردن'],['avant','before','قبلاً'],['autrefois','in the past','در گذشته']],
  q:[['Quand j’___ petit, j’habitais à Shiraz.',['étais','été','suis']],['Il ___ beau quand nous sommes arrivés.',['faisait','a fait','fait']],['nous finissons → je ___',['finissais','finirais','finais']],['A good way to start an opinion in the TEF:',['À mon avis, …','Hier, …','Il faut que …']]]}
 ];
+const PRON={"bonjour": "bohn-zhoor", "bonsoir": "bohn-swahr", "salut": "sa-lew", "au revoir": "oh ruh-vwahr", "merci": "mehr-see", "s’il vous plaît": "seel voo pleh", "excusez-moi": "ex-kew-zay mwah", "oui / non": "wee / nohn", "je ne comprends pas": "zhuh nuh kohn-prahn pah", "répétez, s’il vous plaît": "ray-pay-tay, seel voo pleh", "comment ça s’écrit ?": "koh-mahn sa say-kree", "un, deux, trois": "uhn, duh, trwah", "dix": "dees", "douze": "dooz", "vingt": "van", "je m’appelle…": "zhuh ma-pel", "j’habite à…": "zha-beet ah", "iranien / iranienne": "ee-ra-nyan / ee-ra-nyen", "la nationalité": "la na-syo-na-lee-tay", "le pays": "luh pay-ee", "la ville": "la veel", "le métier": "luh may-tyay", "un ingénieur / une ingénieure": "uhn an-zhay-nyuhr / ewn an-zhay-nyuhr", "un médecin": "uhn mayd-san", "un étudiant / une étudiante": "uhn ay-tew-dyahn / ewn ay-tew-dyahnt", "parler": "par-lay", "l’anglais": "lahn-gleh", "le persan": "luh pehr-sahn", "marié / mariée": "ma-ryay (both)", "célibataire": "say-lee-ba-tehr", "la famille": "la fa-mee", "le père / la mère": "luh pehr / la mehr", "les parents": "lay pa-rahn", "le frère / la sœur": "luh frehr / la suhr", "le mari": "luh ma-ree", "la femme": "la fam", "les enfants": "lay-zahn-fahn", "le fils": "luh fees", "la fille": "la fee", "les grands-parents": "lay grahn-pa-rahn", "aimer": "eh-may", "adorer": "a-do-ray", "détester": "day-tes-tay", "le sport": "luh spor", "lire": "leer", "le pain": "luh pan", "l’eau (f)": "loh", "le fromage": "luh fro-mazh", "la viande": "la vyahnd", "le poulet": "luh poo-leh", "le poisson": "luh pwa-sohn", "les légumes": "lay lay-gewm", "une pomme": "ewn pom", "le riz": "luh ree", "le thé": "luh tay", "un kilo de…": "uhn kee-loh duh", "combien ça coûte ?": "kohn-byan sa koot", "l’addition (f)": "la-dee-syohn", "je voudrais…": "zhuh voo-dreh", "prendre": "prahn-druh", "la rue": "la rew", "la gare": "la gar", "le métro": "luh may-troh", "l’arrêt de bus (m)": "la-reh duh bews", "à gauche": "ah gohsh", "à droite": "ah drwat", "tout droit": "too drwah", "à côté de": "ah koh-tay duh", "en face de": "ahn fas duh", "près de": "preh duh", "loin de": "lwan duh", "la pharmacie": "la far-ma-see", "le quartier": "luh kar-tyay", "aller": "a-lay", "traverser": "tra-vehr-say", "le pantalon": "luh pahn-ta-lohn", "la chemise": "la shuh-meez", "la robe": "la rob", "la veste": "la vest", "le manteau": "luh mahn-toh", "les chaussures": "lay shoh-sewr", "la taille": "la tie", "rouge / bleu / noir": "roozh / bluh / nwahr", "blanc / blanche": "blahn / blahnsh", "cher / chère": "shehr (both)", "il fait chaud": "eel feh shoh", "il fait froid": "eel feh frwah", "il pleut": "eel pluh", "il neige": "eel nezh", "ce / cette / ces": "suh / set / say", "se lever": "suh luh-vay", "se réveiller": "suh ray-veh-yay", "se coucher": "suh koo-shay", "le matin": "luh ma-tan", "l’après-midi (m)": "la-preh mee-dee", "le soir": "luh swahr", "quelle heure est-il ?": "kel uhr eh-teel", "et demie": "ay duh-mee", "et quart": "ay kar", "toujours": "too-zhoor", "souvent": "soo-vahn", "parfois": "par-fwah", "ne … jamais": "nuh … zha-meh", "pouvoir": "poo-vwahr", "vouloir": "voo-lwahr", "l’appartement (m)": "la-par-tuh-mahn", "la maison": "la meh-zohn", "la chambre": "la shahm-bruh", "la cuisine": "la kwee-zeen", "la salle de bains": "la sal duh ban", "le salon": "luh sa-lohn", "le loyer": "luh lwa-yay", "le lit": "luh lee", "la chaise": "la shez", "sur": "sewr", "sous": "soo", "dans": "dahn", "devant": "duh-vahn", "derrière": "deh-ryehr", "lumineux / lumineuse": "lew-mee-nuh / lew-mee-nuhz", "la tête": "la tet", "le dos": "luh doh", "le ventre": "luh vahn-truh", "la gorge": "la gorzh", "les dents": "lay dahn", "le bras": "luh brah", "la jambe": "la zhahnb", "le pied": "luh pyay", "malade": "ma-lad", "la fièvre": "la fyeh-vruh", "le rendez-vous": "luh rahn-day-voo", "le médicament": "luh may-dee-ka-mahn", "fatigué / fatiguée": "fa-tee-gay (both)", "se reposer": "suh ruh-poh-zay", "courir": "koo-reer", "les vacances": "lay va-kahns", "le voyage": "luh vwa-yazh", "voyager": "vwa-ya-zhay", "l’avion (m)": "la-vyohn", "le train": "luh tran", "l’hôtel (m)": "loh-tel", "réserver": "ray-zehr-vay", "le billet": "luh bee-yeh", "la valise": "la va-leez", "la plage": "la plazh", "la montagne": "la mohn-ta-nyuh", "partir": "par-teer", "arriver": "a-ree-vay", "hier": "ee-yehr", "l’année dernière": "la-nay dehr-nyehr", "le travail": "luh tra-vye", "l’entreprise (f)": "lahn-truh-preez", "le bureau": "luh bew-roh", "le / la collègue": "luh / la ko-leg", "le patron / la patronne": "luh pa-trohn / la pa-tron", "le salaire": "luh sa-lehr", "le CV": "luh say-vay", "l’entretien d’embauche (m)": "lahn-truh-tyan dahn-bohsh", "le poste": "luh post", "l’expérience (f)": "lex-pay-ryahns", "les compétences": "lay kohn-pay-tahns", "chercher un emploi": "shehr-shay uhn ahn-plwah", "embaucher": "ahn-boh-shay", "la réunion": "la ray-ew-nyohn", "depuis": "duh-pwee", "la nature": "la na-tewr", "la forêt": "la fo-reh", "la mer": "la mehr", "le lac": "luh lak", "la randonnée": "la rahn-do-nay", "le soleil": "luh so-lay", "le nuage": "luh new-azh", "le vent": "luh vahn", "l’environnement (m)": "lahn-vee-ron-mahn", "recycler": "ruh-see-klay", "les déchets": "lay day-sheh", "protéger": "pro-tay-zhay", "la météo": "la may-tay-oh", "demain": "duh-man", "l’été (m)": "lay-tay", "c’était…": "say-teh", "génial": "zhay-nyal", "nul / nulle": "newl (both)", "intéressant": "an-tay-reh-sahn", "ennuyeux / ennuyeuse": "ahn-nwee-yuh / ahn-nwee-yuhz", "le souvenir": "luh soo-vuh-neer", "la fête": "la fet", "le spectacle": "luh spek-ta-kluh", "quand j’étais petit(e)": "kahn zhay-teh puh-tee (puh-teet)", "d’habitude": "da-bee-tewd", "à mon avis": "ah moh-na-vee", "je pense que…": "zhuh pahns kuh", "raconter": "ra-kohn-tay", "avant": "a-vahn", "autrefois": "oh-truh-fwah"};
 const GRAMMAR={
  A2:['Passé composé vs imparfait in one story','Object pronouns le / la / les, lui / leur','The pronouns y and en','Futur simple (all common verbs)','Conditionnel présent: politeness and wishes','Relative pronouns qui, que, où','Comparatives and superlatives (le plus, le moins, le meilleur)','Negatives: ne … plus / rien / personne / jamais','Plus-que-parfait (first look)','Expressions of time: il y a, depuis, pendant, dans'],
  B1:['Subjonctif présent after il faut que, je veux que, pour que','Hypotheses: si + imparfait → conditionnel','Relative pronouns dont, lequel, auquel','Reported speech in the present and the past','Gérondif (en + -ant)','Passive voice','Cause, consequence, purpose (car, donc, afin de…)','Demonstrative and possessive pronouns (celui, le mien)','Double pronouns (je le lui donne)','Plus-que-parfait in stories'],
@@ -556,7 +573,7 @@ const totalMin=()=>LOG.reduce((a,e)=>a+(+e.min||0),0);
 function streak(){const days=new Set(LOG.map(e=>e.date));let d=new Date(),n=0;if(!days.has(ymd(d)))d=addDays(d,-1);while(days.has(ymd(d))){n++;d=addDays(d,-1)}return n}
 
 /* ---------- cards ---------- */
-function allCards(){const out=[];UNITS.forEach((u,i)=>{if(S.units['A1-'+i]?.deck)u.v.forEach((w,j)=>out.push({id:'u'+i+'-'+j,fr:w[0],en:w[1],fa:w[2],tag:'Unité '+i}))});CUSTOM.forEach(c=>out.push({id:c.id,fr:c.fr,en:c.en,fa:c.fa||'',tag:'My words'}));return out}
+function allCards(){const out=[];UNITS.forEach((u,i)=>{if(S.units['A1-'+i]?.deck)u.v.forEach((w,j)=>out.push({id:'u'+i+'-'+j,fr:w[0],en:w[1],fa:w[2],pr:PRON[w[0]]||'',tag:'Unité '+i}))});CUSTOM.forEach(c=>out.push({id:c.id,fr:c.fr,en:c.en,fa:c.fa||'',pr:c.pr||'',tag:'My words'}));return out}
 function queue(){const t=today(),cards=allCards();const due=cards.filter(c=>SRS[c.id]&&SRS[c.id].due<=t);const nw=cards.filter(c=>!SRS[c.id]);if(S.newDay.d!==t)S.newDay={d:t,n:0};const left=Math.max(0,(+S.settings.newPerDay||0)-S.newDay.n);return{due,nw:nw.slice(0,left),cards}}
 function grade(id,g){const t=today();const isNew=!SRS[id];let c=SRS[id]?Object.assign({},SRS[id]):{ivl:0,ef:2.5,reps:0};
  if(g===0){c.reps=0;c.ivl=0;c.ef=Math.max(1.3,c.ef-0.2)}
@@ -619,7 +636,7 @@ function fillUnit(det){
  <div class="ticks"><label><input type="checkbox" data-tick="${k}|l" ${st.l?'checked':''}>Livre done</label><label><input type="checkbox" data-tick="${k}|c" ${st.c?'checked':''}>Cahier done</label><label><input type="checkbox" data-tick="${k}|deck" ${st.deck?'checked':''}>Words in my flashcards</label></div>
  <h3 style="margin-top:14px">${esc(u.g.h)}</h3>
  <div class="gram"><div><p>${esc(u.g.en)}</p>${u.g.ex.map(x=>`<div class="ex">${esc(x)} <button class="spk" data-say="${esc(x)}" aria-label="Listen">${SPK}</button></div>`).join('')}</div><div class="fa" lang="fa"><p>${faHtml(u.g.fa)}</p></div></div>
- <h3>Words</h3><div class="scroll"><table><thead><tr><th>Français</th><th></th><th>English</th><th class="fa">فارسی</th></tr></thead><tbody>${u.v.map(w=>`<tr><td><b>${esc(w[0])}</b></td><td><button class="spk" data-say="${esc(w[0])}" aria-label="Listen">${SPK}</button></td><td>${esc(w[1])}</td><td class="fa" lang="fa">${faHtml(w[2])}</td></tr>`).join('')}</tbody></table></div>
+ <h3>Words</h3><div class="scroll"><table><thead><tr><th>Français</th><th></th><th>English</th><th class="fa">فارسی</th></tr></thead><tbody>${u.v.map(w=>`<tr><td><b>${esc(w[0])}</b>${PRON[w[0]]?`<div class="pr">${esc(PRON[w[0]])}</div>`:''}</td><td><button class="spk" data-say="${esc(w[0])}" aria-label="Listen">${SPK}</button></td><td>${esc(w[1])}</td><td class="fa" lang="fa">${faHtml(w[2])}</td></tr>`).join('')}</tbody></table></div>
  <h3 style="margin-top:16px">Quick quiz</h3><div class="quiz" data-u="${i}">${u.q.map((q,qi)=>`<div class="qz" data-qi="${qi}"><div>${qi+1}. ${esc(q[0])}</div><div class="opts">${shuffle(q[1].map((o,oi)=>[o,oi])).map(o=>`<button data-ans="${o[1]}">${esc(o[0])}</button>`).join('')}</div></div>`).join('')}</div>
  <div class="row" style="margin-top:14px"><label for="rn${i}" style="margin:0">Unit title in your book</label><input id="rn${i}" value="${esc(S.names[k]||u.t)}" style="flex:1 1 200px"><button data-rename="${k}" data-ri="rn${i}">Rename</button></div>`;
 }
@@ -632,8 +649,9 @@ function renderCards(){
  if(!q.cards.length){box.innerHTML=`<div class="card"><p>Your deck is empty. Add the words of the unit you’re on, or type in words from your vocab book.</p><button class="pri" data-act="adddeck0">Add Unité 0 words</button></div>`;return}
  if(!cur){box.innerHTML=`<div class="card"><p><b>${session.length||q.due.length+q.nw.length?'Ready.':'All done for today.'}</b> ${q.due.length+q.nw.length?(q.due.length+q.nw.length)+' cards waiting.':'Come back tomorrow, or add words from a new unit.'}</p>${q.due.length+q.nw.length?'<button class="pri" data-act="startfc">Start review</button>':''}</div>`;return}
  const rev=$('rev').checked,c=cur;
- const front=rev?`<div class="back">${esc(c.en)}</div>${c.fa?`<div class="back fa" lang="fa">${esc(c.fa)}</div>`:''}`:`<div class="front">${esc(c.fr)}</div>`;
- const back=rev?`<div class="front">${esc(c.fr)}</div>`:`<div class="back">${esc(c.en)}</div>${c.fa?`<div class="back fa" lang="fa">${esc(c.fa)}</div>`:''}`;
+ const prl=c.pr?`<div class="back" style="opacity:.8;font-style:italic">sounds like: ${esc(c.pr)}</div>`:'';
+ const front=rev?`<div class="back">${esc(c.en)}</div>${c.fa?`<div class="back fa" lang="fa">${esc(c.fa)}</div>`:''}`:`<div class="front">${esc(c.fr)}</div>`+prl;
+ const back=rev?`<div class="front">${esc(c.fr)}</div>`+prl:`<div class="back">${esc(c.en)}</div>${c.fa?`<div class="back fa" lang="fa">${esc(c.fa)}</div>`:''}`;
  const iv=g=>{const s=SRS[c.id];if(g===0)return 'today';if(!s||!s.reps)return g===3?'3 days':'1 day';const r=s.reps+1;let v=r===2?(g===1?3:g===3?8:6):Math.max(s.ivl+1,Math.round(s.ivl*(g===1?1.2:g===3?s.ef*1.3:s.ef)));return v+(v===1?' day':' days')};
  box.innerHTML=`<div class="fc"><span class="small" style="opacity:.7">${esc(c.tag)} · ${session.length+1} left</span>${front}${shown?'<hr style="width:60%;border:0;border-top:1px solid rgba(255,255,255,.3)">'+back:''}<div><button class="spk" data-say="${esc(c.fr)}" aria-label="Listen">${SPK}</button></div></div>${shown?`<div class="grades">${['Again','Hard','Good','Easy'].map((n,g)=>`<button data-grade="${g}" class="${g===2?'pri':''}">${n}<small>${iv(g)}</small></button>`).join('')}</div>`:`<button class="pri" style="width:100%;margin-top:12px" data-act="show">Show answer</button>`}`;
  if(!shown&&!rev)speakAuto(c.fr);
@@ -641,7 +659,7 @@ function renderCards(){
 let autoSay=false;const speakAuto=t=>{if(autoSay)speak(t)};
 function renderMyWords(){
  $('myWordsSum').textContent='My words ('+CUSTOM.length+')';
- $('myWords').innerHTML=CUSTOM.length?`<table><tbody>${CUSTOM.slice().reverse().map(c=>`<tr><td><b>${esc(c.fr)}</b></td><td>${esc(c.en)}</td><td class="fa" lang="fa">${esc(c.fa||'')}</td><td><button class="del" data-delcard="${esc(c.id)}">Delete</button></td></tr>`).join('')}</tbody></table>`:'<p class="mut small">No words yet.</p>';
+ $('myWords').innerHTML=CUSTOM.length?`<table><tbody>${CUSTOM.slice().reverse().map(c=>`<tr><td><b>${esc(c.fr)}</b>${c.pr?`<div class="pr">${esc(c.pr)}</div>`:''}</td><td>${esc(c.en)}</td><td class="fa" lang="fa">${esc(c.fa||'')}</td><td><button class="del" data-delcard="${esc(c.id)}">Delete</button></td></tr>`).join('')}</tbody></table>`:'<p class="mut small">No words yet.</p>';
 }
 
 /* ---------- render: tef ---------- */
@@ -685,17 +703,19 @@ function renderAll(){route()}
 /* ---------- prompts for an outside AI ---------- */
 let lex=null;
 const LEVEL=()=>{const w=weekNo();return phaseOf(w).id==='TEF'?'B2–C1':phaseOf(w).id};
-async function copyText(t,box){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
- if(!ok){try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
- if(box){box.textContent='';const d=el('details','card');d.style.marginTop='12px';if(!ok)d.open=true;d.appendChild(el('summary',null,ok?'Copied. Tap to see the prompt':'Copy this prompt'));const ta=el('textarea');ta.readOnly=true;ta.value=t;ta.style.minHeight='180px';ta.style.marginTop='8px';d.appendChild(ta);box.appendChild(d)}
- toast(ok?'Copied. Paste it into your AI chat':'Select the prompt below and copy it')}
+const AI_URL={claude:'https://claude.ai/new',chatgpt:'https://chatgpt.com/'},AI_NAME={claude:'Claude',chatgpt:'ChatGPT'};
+function copySync(t){let ok=false;try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');ta.remove()}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}return ok||!!navigator.clipboard}
+function copyText(t,box,ai){const ok=copySync(t);
+ if(box){box.textContent='';const d=el('details','card');d.style.marginTop='12px';if(!ok)d.open=true;d.appendChild(el('summary',null,ok?'If pasting doesn’t work, copy the prompt from here':'Copy this prompt'));const ta=el('textarea');ta.readOnly=true;ta.value=t;ta.style.minHeight='180px';ta.style.marginTop='8px';d.appendChild(ta);box.appendChild(d)}
+ if(ai&&AI_URL[ai]){toast('Copied. In '+AI_NAME[ai]+', paste and send');const w=window.open(AI_URL[ai],'_blank','noopener');if(!w){const a=document.createElement('a');a.href=AI_URL[ai];a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}}
+ else toast(ok?'Copied. Paste it into your AI chat':'Select the prompt below and copy it')}
 const ME=()=>`I am a Persian speaker (English is my second language) learning French with the Édito series. I'm currently around level ${LEVEL()} and preparing for TEF Canada, aiming for NCLC 9 (C1) in every skill.`;
 const FBFMT=`Answer in this order, in plain text:
 1. My estimated NCLC level (1–12) and CEFR level. Be strict: NCLC 9 needs C1-level control, so don't inflate it.
 2. A 2–3 sentence summary in English, then the same summary in Persian (Persian script).
 3. A score out of 5 for each criterion, with one sentence each.
 4. Up to 8 corrections, most important first: original → corrected, with the rule in English and in Persian. Include errors typical of Persian speakers (articles, gender, agreement) when present.`;
-function writingFeedback(){const txt=$('wText').value.trim();if(wordCount(txt)<15){toast('Write at least a few sentences first');return}const sec=$('wSec').value;
+function writingFeedback(ai){const txt=$('wText').value.trim();if(wordCount(txt)<15){toast('Write at least a few sentences first');return}const sec=$('wSec').value;
  copyText(`You are a strict, experienced TEF Canada examiner and French teacher. ${ME()}
 Evaluate my TEF Canada Expression écrite Section ${sec} answer. Section ${sec==='A'?'A: continue a news article, minimum 80 words, journalistic register, consistent past tenses, logical continuation.':'B: give and justify an opinion in a reader’s letter or forum post, minimum 200 words, at least three arguments, clear structure with connectors, formal register.'}
 Criteria: Task completion, Coherence and organisation, Vocabulary range, Grammar accuracy.
@@ -708,8 +728,8 @@ ${FBFMT}
 6. Three concrete things I should practise next.
 
 My text (${wordCount(txt)} words):
-"""${txt}"""`,$('wFb'))}
-function speakCopy(){const s=$('sSec').value,p=SPROMPTS[s][sIdx[s]%SPROMPTS[s].length];
+"""${txt}"""`,$('wFb'),ai)}
+function speakCopy(ai){const s=$('sSec').value,p=SPROMPTS[s][sIdx[s]%SPROMPTS[s].length];
  copyText(`Let's role-play a TEF Canada speaking test, Section ${s} (${s==='A'?'obtaining information on the phone, 5 minutes':'convincing a friend, 10 minutes'}). ${ME()}
 ${p[1]}
 The document: « ${p[0]} »
@@ -721,8 +741,8 @@ ${FBFMT}
 6. Five useful French phrases for this task.
 7. Three concrete things I should practise next.
 
-Start the role-play now with your first line only.`,$('sFb'))}
-function genListen(){const mode=$('lMode').value,lvl=$('lLvl').value,type=$('lType').value,words={A1:60,A2:90,B1:150,B2:220,C1:280}[lvl];
+Start the role-play now with your first line only.`,$('sFb'),ai)}
+function genListen(ai){const mode=$('lMode').value,lvl=$('lLvl').value,type=$('lType').value,words={A1:60,A2:90,B1:150,B2:220,C1:280}[lvl];
  copyText(`${ME()}
 Write an original French ${type} for TEF Canada-style ${mode==='listen'?'listening practice (compréhension de l’oral). I will paste it into a text-to-speech reader, so write it as spoken French with no headings or symbols':'reading practice (compréhension de l’écrit)'}, at CEFR level ${lvl}, about ${words} words, with realistic details (Canadian or French setting).
 Give your answer in this order, in plain text:
@@ -730,12 +750,12 @@ Give your answer in this order, in plain text:
 2. A line of dashes.
 3. Four multiple-choice questions in French, TEF style (main idea, detail, purpose, and inference at higher levels), each with options A–D and exactly one correct.
 4. Five useful words from the text with English and Persian (Persian script) translations, with le/la for nouns.
-5. At the very end, after a line saying "ANSWERS", the answer key with a one-sentence explanation for each.`,$('lBox'))}
-function askTutor(){const q=$('aQ').value.trim();if(!q){toast('Type your question first');return}
+5. At the very end, after a line saying "ANSWERS", the answer key with a one-sentence explanation for each.`,$('lBox'),ai)}
+function askTutor(ai){const q=$('aQ').value.trim();if(!q){toast('Type your question first');return}
  copyText(`You are a patient, precise French teacher. ${ME()}
 Answer my question. First explain in clear English (short paragraphs), with 2–4 French examples each followed by an English translation. Then add a short summary in Persian (Persian script), starting on a new line with "خلاصه:". If Persian works in a way that helps or misleads here, point it out. Stay under 280 words.
 
-My question: """${q}"""`,$('aAns'))}
+My question: """${q}"""`,$('aAns'),ai)}
 let sT=null,sLeft=0;
 function sReset(){clearInterval(sT);sT=null;sLeft=($('sSec').value==='A'?5:10)*60;$('sTimer').textContent=fmtT(sLeft);$('sTimerBtn').textContent='Start timer'}
 function sTimerToggle(b){if(sT){clearInterval(sT);sT=null;b.textContent='Resume';return}if(sLeft<=0)sReset();sT=setInterval(()=>{sLeft--;$('sTimer').textContent=sLeft>0?fmtT(sLeft):'Time’s up';if(sLeft<=0){clearInterval(sT);sT=null;$('sTimerBtn').textContent='Start again'}},1000);b.textContent='Pause'}
@@ -763,22 +783,22 @@ document.addEventListener('click',e=>{
   case 'addlog':{const m=+$('lgMin').value,d=$('lgDate').value||today();if(!(m>0)){toast('Enter minutes');return}const en={id:uid(),date:d,min:m,skill:$('lgSkill').value,note:$('lgNote').value.trim(),ts:Date.now()};LOG.push(en);putItem('log',en);$('lgNote').value='';toast('Logged');renderLog();break}
   case 'addmock':{const g=k=>{const v=$('m'+k).value;return v===''?'':+v};const m={id:uid(),date:$('mDate').value||today(),EO:g('EO'),CO:g('CO'),CE:g('CE'),EE:g('EE')};if([m.EO,m.CO,m.CE,m.EE].every(v=>v==='')){toast('Enter at least one score');return}MOCKS.push(m);putItem('mocks',m);['EO','CO','CE','EE'].forEach(k=>$('m'+k).value='');renderLog();break}
   case 'savesettings':{const st=$('sStart').value,ex=$('sExam').value;if(!st||!ex||ex<=st){toast('Exam date must be after the start date');return}S.settings.start=st;S.settings.exam=ex;S.settings.newPerDay=Math.max(0,Math.min(60,+$('sNew').value||0));save();renderToday();toast('Saved');break}
-  case 'addcard':{const fr=$('cFr').value.trim(),en=$('cEn').value.trim();if(!fr||!en){toast('Fill in the French and the English');return}const c={id:'c'+uid(),fr,en,fa:$('cFa').value.trim()};CUSTOM.push(c);putItem('cards',c);['cFr','cEn','cFa'].forEach(i=>$(i).value='');$('cFr').focus();renderMyWords();if(!cur)renderCards();toast('Card added');break}
+  case 'addcard':{const fr=$('cFr').value.trim(),en=$('cEn').value.trim();if(!fr||!en){toast('Fill in the French and the English');return}const c={id:'c'+uid(),fr,en,fa:$('cFa').value.trim(),pr:$('cPr').value.trim()};CUSTOM.push(c);putItem('cards',c);['cFr','cEn','cFa','cPr'].forEach(i=>$(i).value='');$('cFr').focus();renderMyWords();if(!cur)renderCards();toast('Card added');break}
   case 'adddeck0':S.units['A1-0']=Object.assign({},S.units['A1-0'],{deck:1});save();startSession();break;
   case 'startfc':autoSay=false;startSession();break;
   case 'show':shown=true;renderCards();break;
   case 'newwprompt':{const s=$('wSec').value;wIdx[s]++;showWPrompt();$('wFb').textContent='';break}
   case 'wtimer':if(wT){clearInterval(wT);wT=null;t.textContent='Resume'}else{wT=setInterval(()=>{wLeft--;$('wTimer').textContent=wLeft>0?fmtT(wLeft):'Time’s up';if(wLeft<=0){clearInterval(wT);wT=null}},1000);t.textContent='Pause'}break;
   case 'wreset':resetWTimer();break;
-  case 'wfeedback':writingFeedback();break;
+  case 'wfeedback':writingFeedback(t.dataset.ai);break;
   case 'newsprompt':{const s=$('sSec').value;sIdx[s]++;showSPrompt();break}
-  case 'scopy':speakCopy();break;
+  case 'scopy':speakCopy(t.dataset.ai);break;
   case 'stimer':sTimerToggle(t);break;
   case 'export':exportData();break;
   case 'lplay':speak($('lText').value.trim()||'Collez d’abord un texte en français.',+t.dataset.rate);break;
-  case 'lgen':genListen();break;
+  case 'lgen':genListen(t.dataset.ai);break;
   case 'stopaudio':try{speechSynthesis.cancel()}catch(x){}break;
-  case 'ask':askTutor();break;
+  case 'ask':askTutor(t.dataset.ai);break;
  }
 });
 document.addEventListener('change',e=>{const t=e.target;
